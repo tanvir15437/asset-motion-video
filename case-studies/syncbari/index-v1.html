@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncbari — Case Study · Tarikul Islam</title>
+<meta name="description" content="How I designed Syncbari, a multi-channel agency CRM: one inbox for every channel, from first message to final delivery.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== PROJECT THEME — Syncbari ===== */
+:root{
+  --font-display:"Instrument Serif", Georgia, serif;
+  --font-body:"Plus Jakarta Sans", system-ui, sans-serif;
+  --accent:#F74608;
+  --accent-ink:#fff;
+  --ink:#112420; --muted:#4A5856; --line:#E3E8E6;
+  --surface:#fff; --surface-alt:#F6F8F7;
+  --tint-1:#FFF0E9; --tint-2:#EAF1FE; --tint-3:#FEF6E7;
+  --me:#2B6FF0; --me-font:"Instrument Sans", system-ui, sans-serif;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.14);
+  --wa:#25D366; --ms:#0A7CFF; --ig:#E1306C; --gm:#EA4335; --cm:#F59E0B; --web:#64748B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:12px;z-index:10;margin:12px auto 0;max-width:1120px;padding:0 24px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px;box-shadow:var(--shadow)}
+.brand{font-family:var(--me-font);font-weight:700;font-size:16px;text-decoration:none}
+.brand span{color:var(--me)}
+.nav a.back{font-family:var(--me-font);font-size:14px;text-decoration:none;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px}
+
+/* hero */
+.hero{background:var(--surface-alt);padding:128px 0 64px;margin-top:-56px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin-bottom:20px}
+.eyebrow img{height:22px;width:auto}
+.eyebrow i{width:4px;height:4px;border-radius:50%;background:#c3c7cf}
+.display{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:17ch}
+.display em{color:var(--accent);font-style:italic}
+.hero-media{margin-top:48px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFD9C7 0%,#FFEDE4 45%,#FFF7F2 100%);padding:56px 56px 0;box-shadow:var(--shadow)}
+.hero-media img{border-radius:14px 14px 0 0;box-shadow:0 -4px 40px -8px rgba(247,70,8,.25)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.meta h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.meta p,.meta li{font-size:14px;color:var(--muted);list-style:none}
+
+/* section rows */
+.band{padding:96px 0}
+.band.alt{background:var(--surface-alt)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.label{font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding-top:4px}
+.content{max-width:760px;min-width:0}
+.content-wide{max-width:none}
+.content > * + *{margin-top:20px}
+.lead{font-size:21px;font-weight:600;line-height:1.5;color:var(--ink)}
+.content p{color:var(--muted)}
+.content p.lead{color:var(--ink)}
+.content h3{font-size:24px;font-weight:600;line-height:1.3;color:var(--ink);margin-top:64px;letter-spacing:-.01em}
+.content h3:first-child{margin-top:0}
+.content > h3 + p{margin-top:12px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+/* cards */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--surface);box-shadow:var(--shadow)}
+.card.t1{background:var(--tint-1);border-color:#FBDCCD} .card.t2{background:var(--tint-2);border-color:#D6E3FB} .card.t3{background:var(--tint-3);border-color:#F6E3BE}
+.card .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.8);margin-bottom:18px}
+.card .ico svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h4{font-size:16px;font-weight:600;margin-bottom:6px;color:var(--ink);line-height:1.35}
+.card p{font-size:14px;line-height:1.6;color:var(--muted)}
+.card .num{font-family:var(--font-display);font-size:34px;line-height:1;color:var(--accent);margin-bottom:18px}
+
+/* insight */
+.insight{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.insight .card .who{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--ink)}
+.insight .card .who b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:12px}
+.insight ul{list-style:none;display:grid;gap:10px}
+.insight li{font-size:14px;color:var(--muted);padding-left:18px;position:relative;line-height:1.55}
+.insight li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* pain journey */
+.pain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pstep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.pstep .pn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-bottom:6px}
+.pstep h5{font-size:14.5px;font-weight:600;line-height:1.35}
+.pstep p{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+.pstep .pt{align-self:flex-start;margin-top:8px;font-size:11.5px;font-weight:600;color:#B42318;background:#FEECEB;padding:3px 9px;border-radius:999px}
+@media (max-width:900px){.pain{grid-template-columns:1fr 1fr}}
+
+/* loop */
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.loop .node{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;box-shadow:var(--shadow)}
+.loop .node.key{background:var(--accent);color:#fff;border-color:transparent}
+.loop .arr{color:#aab0bb;font-size:14px}
+
+/* feature */
+.feature{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:center;margin-top:88px}
+.feature.flip{grid-template-columns:1.4fr 1fr}
+.feature.flip .text{order:2}
+.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(13,15,20,.86);display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1600px,100%);max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.feature h3{margin-top:0 !important}
+.feature .text > * + *{margin-top:12px}
+.feature .text p{color:var(--muted)}
+.feature .text ul{list-style:none;display:grid;gap:8px;margin-top:16px}
+.feature .text li{font-size:15px;color:var(--muted);padding-left:24px;position:relative}
+.feature .text li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.visual{border-radius:20px;background:var(--tint-1);padding:32px;overflow:hidden;position:relative}
+.visual.blue{background:var(--tint-2)} .visual.cream{background:var(--tint-3)} .visual.grey{background:var(--surface-alt)}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 2px 4px rgba(16,24,40,.05),0 24px 48px -16px rgba(16,24,40,.25);background:#fff}
+.full{margin-top:28px}
+.caption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* rebuilt: chat list */
+.ui{font-family:var(--font-body);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.list{background:#fff;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);padding:8px}
+.msg{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px}
+.msg + .msg{border-top:1px solid #F1F2F5}
+.msg.sel{background:#F3F6FD;border-top-color:transparent}
+.av{position:relative;width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff}
+.av .ch{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff}
+.msg .body{flex:1;min-width:0}
+.msg .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.msg .name{font-size:14px;font-weight:600}
+.msg .time{font-size:11px;color:#9aa1ad;white-space:nowrap}
+.msg .txt{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#E8F7EE;color:#15803D;margin-left:6px}
+.badge.lead{background:#FFF1EA;color:var(--accent)}
+
+/* decision */
+.decision{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.option{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.option.chosen{border-color:var(--accent);box-shadow:0 0 0 4px rgba(247,70,8,.12)}
+.option .tag{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-alt);color:var(--muted)}
+.option.chosen .tag{background:var(--accent);color:#fff}
+.option h4{font-size:15px;line-height:1.35}
+.option p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.mini{background:var(--surface-alt);border-radius:10px;padding:10px;height:112px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.mini .tabs{display:flex;gap:4px}
+.mini .tabs span{flex:1;height:14px;border-radius:4px;background:#e3e6ec}
+.mini .tabs span.a{background:var(--ink)}
+.mini .r{display:flex;align-items:center;gap:6px}
+.mini .r i{width:16px;height:16px;border-radius:50%;background:#cfd4dc;position:relative;flex-shrink:0}
+.mini .r i b{position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--surface-alt)}
+.mini .r s{height:7px;border-radius:4px;background:#dde1e7;flex:1;text-decoration:none}
+.mini .f{display:flex;gap:4px}
+.mini .f span{height:12px;width:28px;border-radius:999px;background:#e3e6ec}
+.mini .f span.a{background:var(--ink)}
+
+/* rebuilt: client card */
+.client{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);padding:20px;max-width:380px;margin:0 auto}
+.client .hd{display:flex;align-items:center;gap:12px}
+.client .hd .av{width:44px;height:44px}
+.client .hd h5{font-size:15px;font-weight:600}
+.client .hd small{font-size:12px;color:var(--muted)}
+.stage{display:flex;gap:4px;margin:18px 0 6px}
+.stage span{flex:1;height:6px;border-radius:999px;background:#E7E9EE}
+.stage span.done{background:var(--accent)}
+.stage-l{display:flex;justify-content:space-between;font-size:10.5px;color:#9aa1ad}
+.stage-l b{color:var(--accent);font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin-top:18px;font-size:13px}
+.kv dt{color:#9aa1ad}
+.kv dd{font-weight:500;text-align:right}
+.note{margin-top:16px;background:var(--tint-3);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b5418}
+.assign{margin-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
+.assign .p{display:flex;align-items:center;gap:8px;font-weight:600}
+.assign .p .av{width:28px;height:28px;font-size:11px}
+.btn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* rebuilt: journey */
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.journey::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:repeating-linear-gradient(90deg,#F2A27F 0 6px,transparent 6px 12px)}
+.step{text-align:center;position:relative;padding:0 6px}
+.step .c{width:56px;height:56px;margin:0 auto;border-radius:16px;background:#fff;border:1px solid #FBDCCD;display:grid;place-items:center;box-shadow:var(--shadow);position:relative}
+.step .c svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step h5{font-size:13.5px;font-weight:600;margin-top:12px}
+.step p{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* rebuilt: invoice */
+.inv-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.invoice{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);padding:22px;font-size:13px}
+.invoice .t{display:flex;justify-content:space-between;align-items:flex-start}
+.invoice .t h5{font-size:18px;font-weight:700}
+.invoice .t small{color:var(--muted)}
+.paid{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#FFF1EA;color:var(--accent)}
+.invoice table{width:100%;border-collapse:collapse;margin-top:18px}
+.invoice td{padding:9px 0;border-bottom:1px solid #F1F2F5}
+.invoice td:last-child{text-align:right;font-weight:500}
+.invoice .tot td{border:0;font-weight:700;font-size:15px;padding-top:14px}
+.paylink{margin-top:16px;display:flex;align-items:center;gap:8px;background:var(--surface-alt);border:1px dashed #d5d9e0;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted)}
+.paylink b{color:var(--ink);font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.methods{display:grid;gap:10px}
+.method{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);font-size:14px;font-weight:600}
+.method i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.method small{margin-left:auto;font-size:11px;font-weight:600;color:#15803D;background:#E8F7EE;padding:2px 8px;border-radius:999px}
+
+/* rebuilt: invite */
+.invite{background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);padding:20px;max-width:440px;margin:0 auto}
+.invite h5{font-size:15px;font-weight:600;margin-bottom:4px}
+.invite > small{font-size:12.5px;color:var(--muted)}
+.field{display:flex;gap:8px;margin-top:16px}
+.field .in{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--muted)}
+.field .sel{border:1px solid var(--accent);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:0 0 0 3px rgba(247,70,8,.12)}
+.perm{margin-top:14px;display:grid;gap:8px}
+.perm div{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid #F1F2F5}
+.tog{width:30px;height:18px;border-radius:999px;background:var(--accent);position:relative}
+.tog::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.tog.off{background:#d5d9e0}.tog.off::after{right:auto;left:2px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{border-radius:var(--radius);padding:26px;background:var(--surface);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:58px;line-height:1;color:var(--accent);margin-bottom:10px}
+.stat span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.praise{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.praise .card{padding:32px}
+.praise .big{font-family:var(--font-display);font-size:32px;line-height:1.18;color:var(--ink)}
+.praise .big em{color:var(--accent)}
+.praise .card.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.praise .card.dark p{color:#c4c9d4}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#E8F7EE;color:#15803D;padding:5px 12px;border-radius:999px}
+.status i{width:8px;height:8px;border-radius:50%;background:#16A34A;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* web gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gal .shot{border-radius:14px}
+
+
+/* ===== visual language ===== */
+.vl-note{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.logo-grid{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:14px}
+.lg{border-radius:18px;display:grid;place-items:center;min-height:220px;position:relative;overflow:hidden}
+.lg small{position:absolute;left:18px;top:16px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.lg.white{background:#fff;border:1px solid var(--line)} .lg.white small{color:var(--muted)}
+.lg.orange{background:var(--accent);color:#fff}
+.lg.pine{background:var(--ink);color:#fff;grid-column:1/-1;min-height:260px}
+.lg.pine .pattern{position:absolute;inset:-20%;opacity:.045;background-image:url(assets/mark-white.svg);background-size:64px;background-position:0 0;background-repeat:repeat;transform:rotate(-12deg) scale(1.4)}
+.lg img{position:relative}
+.type-board{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+.tag-row{display:flex;gap:6px;margin-bottom:18px}
+.tag-row span{font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:4px;background:var(--accent);color:#fff;text-transform:uppercase}
+.tag-row span.d{background:var(--ink)}
+.aa{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:clamp(110px,15vw,190px);line-height:.85;letter-spacing:-.05em;color:var(--ink)}
+.type-board p.desc{font-size:14px;color:var(--muted);margin-top:18px;max-width:40ch}
+.weights{list-style:none;display:grid;gap:10px;margin-top:4px}
+.weights li{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;color:var(--ink)}
+.weights li::before{content:"";width:8px;height:8px;background:var(--ink);border-radius:1px}
+.scale{margin-top:22px;border-top:1px solid var(--line)}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.scale div small{font-family:var(--font-body);font-size:11px;color:var(--muted);white-space:nowrap}
+.chars{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--muted);margin-top:18px;line-height:1.8;word-break:break-all}
+.blur-word{position:relative;border-radius:20px;background:#EEF1F0;overflow:hidden;padding:56px 24px 40px;text-align:center}
+.blur-word .big{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:clamp(80px,14vw,200px);line-height:1;letter-spacing:-.04em;color:#fff;filter:blur(3px);text-shadow:0 0 40px rgba(17,36,32,.08)}
+.blur-word .over{position:absolute;left:0;right:0;top:44%;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(18px,2.4vw,26px);color:var(--ink);font-weight:500}
+.blur-word .lbl{display:inline-flex;align-items:center;gap:8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink);margin-bottom:8px}
+.blur-word .lbl b{background:linear-gradient(90deg,var(--accent),#FF8B6C);color:#fff;font-size:10px;padding:3px 9px;border-radius:999px}
+.blur-word p{font-size:13px;color:var(--muted);max-width:52ch;margin:28px auto 0;position:relative}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw{border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.sw.wide{grid-column:span 2;min-height:200px}
+.sw h5{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+.sw .v{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 18px;font-size:10.5px;opacity:.85}
+.sw .v b{display:block;font-weight:600;font-size:9.5px;letter-spacing:.06em;opacity:.7}
+.sw.l{color:var(--ink)} .sw.d{color:#fff}
+.sw:not(.wide) .v{grid-template-columns:1fr;gap:3px}
+.sw:not(.wide) .v span{display:flex;gap:6px;align-items:baseline}.sw:not(.wide) .v b{display:inline;min-width:34px}
+.apps{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:minmax(200px,auto);gap:14px}
+.app{border-radius:18px;overflow:hidden;position:relative}
+.app.phone{grid-row:span 2;background:#DCE3E0;display:grid;place-items:center;padding:28px}
+.ph{width:210px;height:430px;border-radius:38px;background:var(--ink);border:7px solid #0a1513;box-shadow:0 30px 60px -20px rgba(17,36,32,.45);position:relative;padding:46px 18px 18px;color:#fff;font-family:"Plus Jakarta Sans",sans-serif}
+.ph::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:999px;background:#000}
+.ph .t{font-size:12px;opacity:.8}
+.ph .icons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;margin-top:22px;justify-items:center}
+.ph .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12)}
+.ph .ic.sb{background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(247,70,8,.35)}
+.ph .ic.sb img{width:28px}
+.ph .lab{font-size:9px;text-align:center;margin-top:4px;opacity:.85}
+.ph .notif{position:absolute;left:12px;right:12px;bottom:22px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center;font-size:10.5px}
+.ph .notif img{width:22px}
+.ph .notif b{display:block;font-size:11px}
+.app.poster{background:var(--accent);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2}
+.app.poster h4{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase;max-width:12ch}
+.app.poster .row{display:flex;justify-content:space-between;align-items:flex-end;font-size:12px}
+.app.poster .row img{height:22px}
+.app.cards{background:#EEF1F0;position:relative;min-height:240px}
+.bc{width:205px;height:120px;border-radius:10px;padding:16px;box-shadow:0 18px 40px -16px rgba(17,36,32,.35);font-family:"Plus Jakarta Sans",sans-serif;display:flex;flex-direction:column;justify-content:space-between}
+.bc{position:absolute;left:50%;top:50%}
+.bc.front{background:#fff;transform:translate(-58%,-80%) rotate(-7deg);z-index:2}
+.bc.back{background:var(--ink);color:#fff;transform:translate(-38%,-18%) rotate(5deg);z-index:1}
+.bc img{height:18px;align-self:flex-start}
+.bc .n{font-size:12px;font-weight:600}.bc .n small{display:block;font-weight:400;font-size:9.5px;opacity:.7}
+.app.social{background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+.app.social .hd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.app.social .hd span{width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.app.social .hd span img{width:14px}
+.app.social .art{flex:1;border-radius:12px;background:var(--ink);padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;position:relative;overflow:hidden}
+.app.social .art h6{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;font-weight:700;line-height:1.1;position:relative}
+.app.social .art h6 em{font-style:normal;color:#FF8B6C}
+.app.social .art .chs{display:flex;gap:6px;position:relative}
+.app.social .art .chs i{width:22px;height:22px;border-radius:50%}
+.app.social .art::after{content:"";position:absolute;right:14px;top:14px;width:34px;height:32px;background:url(assets/mark.svg) no-repeat center/contain}
+.ui-kit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;font-family:"Plus Jakarta Sans",sans-serif}
+.kit h6{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kb{display:flex;gap:8px;flex-wrap:wrap}
+.kb .b{font-size:13px;font-weight:500;padding:8px 14px;border-radius:8px}
+.kb .b.p{background:var(--accent);color:#fff}.kb .b.s{border:1px solid var(--accent);color:var(--accent)}.kb .b.g{border:1px solid var(--line);color:var(--ink)}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st span{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px}
+@media (max-width:900px){
+ .logo-grid,.type-board,.apps,.ui-kit{grid-template-columns:1fr}
+ .palette{grid-template-columns:1fr 1fr}
+ .app.phone{grid-row:auto}.app.poster{grid-column:auto}
+ .lg.pine{grid-column:auto}
+}
+
+/* closing */
+.next{display:flex;justify-content:space-between;align-items:center;padding:48px 24px;border-top:1px solid var(--line)}
+.next a{font-family:var(--font-display);font-size:34px;text-decoration:none}
+.next a:hover{color:var(--accent)}
+.cta{background:#0d0f14;color:#fff;padding:104px 0;text-align:center;font-family:var(--me-font)}
+.cta h2{font-size:clamp(30px,4.5vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.cta h2 span{color:var(--me)}
+.cta p{color:#a3a8b3;margin-top:12px}
+.cta a{display:inline-block;margin-top:28px;background:var(--me);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600;box-shadow:0 12px 30px -10px rgba(43,111,240,.6)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.status i{animation:none}}
+
+@media (max-width:900px){
+  .row{grid-template-columns:1fr;gap:16px}
+  .meta{grid-template-columns:1fr 1fr}
+  .cards-3,.cards-2,.insight,.decision,.stats,.feature,.inv-wrap,.praise,.gal{grid-template-columns:1fr}
+  .feature{gap:24px;margin-top:64px}
+  .feature.flip .text{order:0}
+  .band{padding:64px 0}
+  .hero{padding-top:112px}
+  .hero-media{padding:24px 16px 0}
+  .visual{padding:18px}
+  .journey{grid-template-columns:repeat(3,1fr);row-gap:28px}
+  .journey::before{display:none}
+  .next a{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#">Tarikul <span>Islam</span></a>
+  <a class="back" href="#">All work</a>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero"><div class="wrap">
+  <p class="eyebrow"><img src="assets/logo.svg" alt="Syncbari"><i></i>Agency CRM · Case study</p>
+  <h1 class="display">One inbox for every channel — from <em>first message</em> to final delivery.</h1>
+  <div class="hero-media"><img src="assets/inbox.png" alt="Syncbari unified inbox: message list with channel icons, conversation, and client details panel"></div>
+  <div class="meta">
+    <div><h4>Industry</h4><p>B2B SaaS · Agency CRM<br>An AdsFixter product</p></div>
+    <div><h4>My role</h4><ul><li>• Product Designer (sole designer)</li><li>• User interviews</li><li>• Web app + website, end to end</li></ul></div>
+    <div><h4>Timeline</h4><p>Aug 2026 – present<br>Live · used daily by our team</p></div>
+    <div><h4>Team</h4><p>Mosarof Hossain — Product Manager<br>Saiful Islam, Hasan Rafi Ahmed, Hafsa Rashid — Junior Full-stack Developers</p></div>
+  </div>
+</div></header>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="band reveal"><div class="wrap row">
+  <h2 class="label">Overview</h2>
+  <div class="content">
+    <p class="lead">Syncbari is a multi-tenant CRM for agencies. It brings every client conversation, project, invoice and payment into one workspace.</p>
+    <p>An agency talks to its clients on WhatsApp, Messenger, Instagram, Gmail, custom email and its own website, and then tracks the work somewhere else. I designed Syncbari from scratch, from the first wireframe to the launched product. I was the only designer, working with one product manager and three developers.</p>
+    <p style="font-size:14px">Screens are shown with fictional data. The Figma files themselves are not shared.</p>
+  </div>
+</div></section>
+
+<!-- ============ CHALLENGES ============ -->
+<section class="band alt reveal"><div class="wrap row">
+  <h2 class="label">Challenges</h2>
+  <div class="content content-wide">
+    <p style="max-width:720px">Running an agency meant running five or six inboxes at once. Agency owners, managers and sales staff all felt it every day.</p>
+    <div class="cards-3">
+      <div class="card t1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></div><h4>Six channels, six inboxes</h4><p>Staff switched between WhatsApp, Messenger and Meta's own tools all day. Those interfaces were hard to follow, so messages got missed.</p></div>
+      <div class="card t2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M17 8.5l4 4M21 8.5l-4 4"/></svg></div><h4>Work stopped when one person was away</h4><p>A client's stage, budget and notes lived with one person. If that person was absent, nobody else could continue the conversation.</p></div>
+      <div class="card t3"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M9 9.5V20M14.5 9.5V20"/></svg></div><h4>Real clients lost in the noise</h4><p>Our manager couldn't tell real clients from dummy messages inside WhatsApp and Messenger, so everything was tracked by hand in Excel.</p></div>
+    </div>
+
+    <h3>The two design problems I had to crack</h3>
+    <div class="cards-2">
+      <div class="card"><div class="num">01</div><h4>Make one inbox meaningful</h4><p>Bringing every channel into one place is easy to say. The hard part was making a mixed list readable. A message has to carry its channel, its client and its stage without the user opening it.</p></div>
+      <div class="card"><div class="num">02</div><h4>Projects a non-technical person can read</h4><p>Clients and sales staff aren't technical. Project details had to show what's happening, what's next and what's paid in plain language.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="band reveal"><div class="wrap row">
+  <h2 class="label">Research</h2>
+  <div class="content content-wide">
+    <p class="lead" style="max-width:720px">I went straight to the people doing the work.</p>
+    <p style="max-width:720px">I spoke directly with a colleague who handles client communication every day, and with our manager. It wasn't a large study. But both conversations pointed to the same root cause: information was split across apps and across people.</p>
+    <div class="insight">
+      <div class="card t1"><div class="who"><b>CC</b>Client communication / sales</div>
+        <ul>
+          <li>Switching between WhatsApp, Messenger and Meta tools all day was the biggest pain, and Meta's interface was hard to understand.</li>
+          <li>It was hard to track which stage a client was in.</li>
+          <li>When they were absent, nobody could take over. Everything depended on them.</li>
+        </ul></div>
+      <div class="card t2"><div class="who"><b>MG</b>Manager</div>
+        <ul>
+          <li>Couldn't tell real clients from dummy messages inside WhatsApp and Messenger.</li>
+          <li>Kept client status in Excel, by hand.</li>
+        </ul></div>
+    </div>
+    <div class="card" style="background:var(--ink);border-color:var(--ink)">
+      <p style="color:#fff;font-size:18px;font-weight:500;line-height:1.5">The insight: anyone who opens a chat should instantly see <span style="color:#FF8B6C">who this is, which channel it came from, which stage they're in, what budget was discussed and what notes exist.</span> No dependency on one person.</p>
+    </div>
+
+    <h3>A day before Syncbari</h3>
+    <p style="max-width:720px">I mapped the interview findings onto a single client conversation to see exactly where it broke.</p>
+    <div class="pain">
+      <div class="pstep"><span class="pn">1</span><h5>A message arrives</h5><p>On WhatsApp, Messenger, Instagram or email. Nobody knows which app to check first.</p><span class="pt">Missed or late replies</span></div>
+      <div class="pstep"><span class="pn">2</span><h5>Staff jump between apps</h5><p>Meta's tools are hard to follow. Context gets lost between tabs.</p><span class="pt">Slow, error-prone</span></div>
+      <div class="pstep"><span class="pn">3</span><h5>Details live in one head</h5><p>Stage, budget and notes are remembered, or typed into Excel by hand.</p><span class="pt">One-person dependency</span></div>
+      <div class="pstep"><span class="pn">4</span><h5>Someone is absent</h5><p>The client waits. The manager can't even tell real clients from dummy messages.</p><span class="pt">Lost clients</span></div>
+    </div>
+
+    <h3>Studying how inboxes handle many channels</h3>
+    <p style="max-width:720px">Before designing, I looked at how existing chat and CRM tools combine several channels into one inbox. I wanted to know how they show where a message came from, how they let people focus, and where they keep customer details. Three patterns shaped my direction:</p>
+    <div class="cards-3">
+      <div class="card"><div class="num">01</div><h4>Label the source on every conversation</h4><p>When the channel is visible in the list, people choose the right tone and reply faster, without opening the chat.</p></div>
+      <div class="card"><div class="num">02</div><h4>Filter, don't separate</h4><p>One list with filters keeps the full picture. Splitting by channel brings back the app-switching problem.</p></div>
+      <div class="card"><div class="num">03</div><h4>Keep the customer beside the chat</h4><p>A side panel with stage, notes and owner means anyone can continue the conversation.</p></div>
+    </div>
+
+    <h3>How I worked</h3>
+    <p style="max-width:720px">I worked in agile loops and stayed close to the developers the whole time. I checked each flow with them before it went into a sprint, so the design and the build stayed aligned.</p>
+    <div class="loop">
+      <span class="node">Talk to users</span><span class="arr">→</span><span class="node">Design the flow</span><span class="arr">→</span><span class="node">Align with developers</span><span class="arr">→</span><span class="node key">Ship</span><span class="arr">→</span><span class="node">Use it ourselves daily</span><span class="arr">→</span><span class="node">Refine</span><span class="arr">↺</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ STRATEGY ============ -->
+<section class="band alt reveal"><div class="wrap row">
+  <h2 class="label">Strategy</h2>
+  <div class="content content-wide">
+    <p style="max-width:720px">Four principles guided every screen.</p>
+    <div class="cards-2">
+      <div class="card"><div class="num">01</div><h4>One place for every conversation</h4><p>Every channel lands in the same inbox and keeps its identity.</p></div>
+      <div class="card"><div class="num">02</div><h4>Context without opening the chat</h4><p>The list itself shows channel, client and stage.</p></div>
+      <div class="card"><div class="num">03</div><h4>No single-person dependency</h4><p>Stage, budget and notes live with the client, not with whoever answered first.</p></div>
+      <div class="card"><div class="num">04</div><h4>Plain enough for non-technical people</h4><p>Simple words, clear stages, one obvious next action.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section class="band reveal"><div class="wrap row">
+  <h2 class="label">Solutions</h2>
+  <div class="content content-wide">
+    <p class="lead" style="max-width:720px">One workspace that follows a client from their first message to the final payment, and remembers them if they come back.</p>
+
+    <!-- 1. Unified inbox + decision -->
+    <div class="feature">
+      <div class="text">
+        <span class="kicker">Unified inbox</span>
+        <h3>Every channel, one list — and you can tell them apart at a glance</h3>
+        <p>Messages from WhatsApp, Messenger, Instagram, Gmail, custom email and the website all arrive in one inbox. Each sender's avatar carries a small channel icon, so you know where a message came from before you open it. If you only want one channel, filter by it.</p>
+      </div>
+      <div class="visual">
+        <div class="ui">
+          <div class="chips" style="margin-bottom:14px">
+            <span class="chip on">All</span>
+            <span class="chip"><span class="dot" style="background:var(--wa)"></span>WhatsApp</span>
+            <span class="chip"><span class="dot" style="background:var(--ms)"></span>Messenger</span>
+            <span class="chip"><span class="dot" style="background:var(--ig)"></span>Instagram</span>
+            <span class="chip"><span class="dot" style="background:var(--gm)"></span>Gmail</span>
+          </div>
+          <div class="list">
+            <div class="msg sel"><div class="av" style="background:#8B5CF6">RA<span class="ch" style="background:var(--wa)">W</span></div><div class="body"><div class="top"><span class="name">Rafiq Ahmed<span class="badge">Client</span></span><span class="time">2m</span></div><div class="txt">Can you share the updated homepage design?</div></div></div>
+            <div class="msg"><div class="av" style="background:#0EA5E9">NS<span class="ch" style="background:var(--ms)">M</span></div><div class="body"><div class="top"><span class="name">Nusrat Sultana<span class="badge lead">Lead</span></span><span class="time">8m</span></div><div class="txt">Hi! What's the price for a logo + brand kit?</div></div></div>
+            <div class="msg"><div class="av" style="background:#F97316">TK<span class="ch" style="background:var(--ig)">I</span></div><div class="body"><div class="top"><span class="name">Tanvir Karim</span><span class="time">21m</span></div><div class="txt">Saw your reel — do you build e-commerce sites?</div></div></div>
+            <div class="msg"><div class="av" style="background:#10B981">MC<span class="ch" style="background:var(--gm)">G</span></div><div class="body"><div class="top"><span class="name">Mehjabin Chowdhury<span class="badge">Client</span></span><span class="time">1h</span></div><div class="txt">Invoice received, payment done via bKash.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>The decision: how should a mixed inbox show its channels?</h3>
+    <p style="max-width:720px">I compared three ways to show the channel and picked the one that gives context without adding steps.</p>
+    <div class="decision">
+      <div class="option">
+        <div class="mini"><div class="tabs"><span class="a"></span><span></span><span></span><span></span></div><div class="r"><i></i><s></s></div><div class="r"><i></i><s></s></div><div class="r"><i></i><s></s></div></div>
+        <span class="tag">Option A</span>
+        <h4>A separate tab for each channel</h4>
+        <p>Familiar, but it's the same app-switching problem, just inside one app. Nobody gets the full picture.</p>
+      </div>
+      <div class="option">
+        <div class="mini"><div class="r"><i></i><s></s></div><div class="r"><i></i><s></s></div><div class="r"><i></i><s></s></div><div class="r"><i></i><s></s></div></div>
+        <span class="tag">Option B</span>
+        <h4>One list, no channel cue</h4>
+        <p>Clean, but you have to open every chat to know whether it's WhatsApp or email. That changes how you reply.</p>
+      </div>
+      <div class="option chosen">
+        <div class="mini"><div class="f"><span class="a"></span><span></span><span></span><span></span></div><div class="r"><i><b style="background:var(--wa)"></b></i><s></s></div><div class="r"><i><b style="background:var(--ms)"></b></i><s></s></div><div class="r"><i><b style="background:var(--gm)"></b></i><s></s></div></div>
+        <span class="tag">What I shipped</span>
+        <h4>One list, a channel icon on each avatar, plus a channel filter</h4>
+        <p>You see everything in one place and know the channel without opening the chat. The filter handles focused work.</p>
+      </div>
+    </div>
+
+    <h3>Connecting a channel is one click</h3>
+    <p style="max-width:720px">Agencies connect WhatsApp, Messenger, Instagram, Gmail, MailBari, Zoho Mail, custom email and their website from a single Channels page. Each card shows its status, so it's always clear what's live.</p>
+    <div class="visual grey full"><div class="shot"><img src="assets/settings-channels.png" alt="Settings, Channels: connect WhatsApp, Messenger, Instagram, Gmail, MailBari, Zoho Mail, custom mail and website" loading="lazy"></div></div>
+
+    <!-- 1b. Lead to client -->
+    <div class="feature">
+      <div class="text">
+        <span class="kicker">Lead → client</span>
+        <h3>Turn a chat into a lead, then a client, without leaving the conversation</h3>
+        <p>The conversation stays on the left. The form opens on the right. Source (e.g. WhatsApp), service, stage and final budget are saved with the client, so the next person doesn't have to ask again.</p>
+        <ul>
+          <li>Source records which channel the client came from</li>
+          <li>Stage and budget stay visible to the whole team</li>
+          <li>One button: Convert to Client</li>
+        </ul>
+      </div>
+      <div class="visual"><div class="shot"><img src="assets/inbox-convert-to-client.png" alt="Convert to client form next to the WhatsApp conversation, with source, service, stage and final budget" loading="lazy"></div></div>
+    </div>
+
+    <!-- 2. Client context -->
+    <div class="feature flip">
+      <div class="text">
+        <span class="kicker">Client context</span>
+        <h3>Anyone can pick up any conversation</h3>
+        <p>Next to every chat sits the client panel: stage, budget, tags, notes and who it's assigned to. A teammate covering for someone sees the full story straight away.</p>
+        <ul>
+          <li>Quick actions: create lead, assign to me, add notes, send portfolio</li>
+          <li>Reassign a chat to another teammate in one click</li>
+          <li>Returning clients keep their full history</li>
+        </ul>
+      </div>
+      <div class="visual blue">
+        <div class="client ui">
+          <div class="hd"><div class="av" style="background:#8B5CF6">RA</div><div><h5>Rafiq Ahmed</h5><small>via WhatsApp · Returning client</small></div></div>
+          <div class="stage"><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+          <div class="stage-l"><span>Lead</span><span>Proposal</span><b>Project</b><span>Delivered</span></div>
+          <dl class="kv"><dt>Budget discussed</dt><dd>৳45,000</dd><dt>Service</dt><dd>Website redesign</dd><dt>Tags</dt><dd>Website · Logo</dd></dl>
+          <div class="note">📝 Wants homepage first. Prefers WhatsApp voice notes.</div>
+          <div class="assign"><span class="p"><span class="av" style="background:var(--accent)">SH</span>Assigned to Sabbir</span><span class="btn">Reassign</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Journey -->
+    <div style="margin-top:88px">
+      <span class="kicker">End-to-end flow</span>
+      <h3 style="margin-top:10px">From first message to delivery, in one place</h3>
+      <p style="max-width:720px;margin-top:12px">Before, this journey went through chat apps, Excel and memory. Now every step happens inside Syncbari, and each step carries the history of the one before it.</p>
+      <div class="visual" style="margin-top:28px;padding:40px 24px">
+        <div class="journey">
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h5>Message</h5><p>Any channel</p></div>
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg></div><h5>Lead</h5><p>One click from chat</p></div>
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></div><h5>Client</h5><p>Profile + notes</p></div>
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg></div><h5>Project</h5><p>Tasks + deliverables</p></div>
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></svg></div><h5>Invoice</h5><p>With payment link</p></div>
+          <div class="step"><div class="c"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></div><h5>Paid &amp; delivered</h5><p>History kept</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Projects -->
+    <div class="feature">
+      <div class="text">
+        <span class="kicker">Projects</span>
+        <h3>Project details a non-technical client can read</h3>
+        <p>Every project has the same simple tabs: Overview, Deliverables, Tasks, Invoices, Payments, Notes, Files and Activity. Tasks move through four plain stages (To do → In progress → In review → Completed) with due dates and priority. Anyone can see where things stand without asking a developer.</p>
+      </div>
+      <div class="visual cream"><div class="shot"><img src="assets/tasks.png" alt="Project details page with tabs and a four-column task board" loading="lazy"></div></div>
+    </div>
+
+    <!-- 5. Invoice + payments -->
+    <div style="margin-top:88px">
+      <span class="kicker">Invoices &amp; payments</span>
+      <h3 style="margin-top:10px">Send a custom invoice and get paid, without leaving the chat</h3>
+      <p style="max-width:720px;margin-top:12px">Agencies build custom invoices and send them with a payment link. They connect the payment channels their clients actually use, local and global: bKash, Nagad, SSLCommerz, Stripe and bank transfer.</p>
+      <div class="visual grey" style="margin-top:28px">
+        <div class="inv-wrap ui">
+          <div class="invoice">
+            <div class="t"><div><h5>Invoice #INV-0142</h5><small>Rafiq Ahmed · Website redesign</small></div><span class="paid">Awaiting payment</span></div>
+            <table>
+              <tr><td>Homepage design</td><td>৳18,000</td></tr>
+              <tr><td>Inner pages (4)</td><td>৳20,000</td></tr>
+              <tr><td>Logo refresh</td><td>৳7,000</td></tr>
+              <tr class="tot"><td>Total</td><td>৳45,000</td></tr>
+            </table>
+            <div class="paylink">🔗 <b>pay.syncbari.app/inv-0142</b><span class="btn pri">Send link</span></div>
+          </div>
+          <div class="methods">
+            <div class="method"><i style="background:#E2136E">bK</i>bKash<small>Connected</small></div>
+            <div class="method"><i style="background:#F7941D">N</i>Nagad<small>Connected</small></div>
+            <div class="method"><i style="background:#1E5BB8">SSL</i>SSLCommerz<small>Connected</small></div>
+            <div class="method"><i style="background:#635BFF">S</i>Stripe<small>Connected</small></div>
+            <div class="method"><i style="background:#334155">🏦</i>Bank transfer<small>Connected</small></div>
+          </div>
+        </div>
+      </div>
+      <p style="max-width:720px;margin-top:28px">Once an invoice is sent, the client's stage changes to "Send Invoices". The chat's side panel then shows the client's payments: billed, paid, due and every invoice. The full Invoices page tracks paid, unpaid and overdue across all clients.</p>
+      <div class="gal" style="margin-top:20px">
+        <div class="shot"><img src="assets/inbox-after-sending-invoice.png" alt="Inbox after sending an invoice: payments overview in the client panel" loading="lazy"></div>
+        <div class="shot"><img src="assets/invoices.png" alt="Invoices page with totals and paid, unpaid and overdue status" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- 6. Team -->
+    <div class="feature flip">
+      <div class="text">
+        <span class="kicker">Team &amp; roles</span>
+        <h3>Access is decided the moment you invite someone</h3>
+        <p>When you invite a teammate, you pick their role (Admin, Manager, Team leader or Team member) in the same step. A permission matrix shows exactly what they can do, module by module: view or reply to conversations, assign chats, create leads, send invoices. Access is right from day one, and you can still adjust it before saving.</p>
+        <ul>
+          <li>Roles with sensible defaults, editable per member</li>
+          <li>Permissions grouped by module, searchable</li>
+          <li>Resend or cancel pending invitations</li>
+        </ul>
+      </div>
+      <div class="visual"><div class="shot"><img src="assets/team-invite.png" alt="Add team member modal with role picker and permission matrix" loading="lazy"></div></div>
+    </div>
+    <div class="visual blue full"><div class="shot"><img src="assets/team.png" alt="Onboarding: set up your business, invite your team, connect your channels" loading="lazy"></div></div>
+
+    <!-- 7. Dashboard -->
+    <div class="feature">
+      <div class="text">
+        <span class="kicker">Dashboard</span>
+        <h3>The whole agency at a glance</h3>
+        <p>Leads, clients, active projects, revenue and pending invoices sit at the top. Revenue trend, project status, lead sources by channel and "my tasks" sit below. It answers the owner's first question of the day: what needs me right now?</p>
+      </div>
+      <div class="visual"><div class="shot"><img src="assets/overview.png" alt="Syncbari dashboard with KPI row, revenue chart, project status and lead sources" loading="lazy"></div></div>
+    </div>
+  </div>
+</div></section>
+
+
+<!-- ============ VISUAL LANGUAGE ============ -->
+<section class="band alt reveal"><div class="wrap row">
+  <h2 class="label">Visual language</h2>
+  <div class="content content-wide">
+    <p class="lead" style="max-width:720px">One calm, confident system across the product and the website.</p>
+    <p style="max-width:720px">The Syncbari logo already existed. I built the visual language around it: a colour system taken from the logo's orange, a deep pine neutral instead of pure black, one typeface for everything, and a UI style that stays quiet so conversations and data can lead.</p>
+    <p class="vl-note">Logo design: existing brand asset, not my work. Colour system, typography and UI style: my work.</p>
+
+    <h3>Logo in use</h3>
+    <div class="logo-grid">
+      <div class="lg white"><small>Primary</small><img src="assets/logo.svg" alt="Syncbari logo" style="width:min(300px,70%)"></div>
+      <div class="lg orange"><small>On brand orange</small><img src="assets/logo-mono-white.svg" alt="Syncbari logo in white" style="width:min(230px,75%)"></div>
+      <div class="lg pine"><div class="pattern"></div><small>On deep pine</small><img src="assets/logo-white.svg" alt="Syncbari logo on dark" style="width:min(320px,70%)"></div>
+    </div>
+
+    <h3>Typography</h3>
+    <div class="type-board">
+      <div>
+        <div class="tag-row"><span>Typography</span><span class="d">Plus Jakarta Sans</span></div>
+        <div class="aa">AaBb</div>
+        <p class="desc">Plus Jakarta Sans is used across the whole product and website. Its open, geometric shapes stay readable in dense lists and tables, and feel friendly in a CRM that people use all day.</p>
+        <div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 ৳ $ % @</div>
+      </div>
+      <div>
+        <ul class="weights">
+          <li style="font-weight:400">Regular — body, lists, messages</li>
+          <li style="font-weight:500">Medium — labels, names, buttons</li>
+          <li style="font-weight:600">SemiBold — section titles</li>
+          <li style="font-weight:700">Bold — marketing headlines</li>
+        </ul>
+        <div class="scale">
+          <div><span style="font-size:24px;font-weight:500">Page title</span><small>24 / Medium</small></div>
+          <div><span style="font-size:18px;font-weight:500">Card heading</span><small>18 / Medium</small></div>
+          <div><span style="font-size:16px;font-weight:500">Client name</span><small>16 / Medium</small></div>
+          <div><span style="font-size:14px">Message preview text</span><small>14 / Regular</small></div>
+          <div><span style="font-size:12px;color:var(--muted)">Timestamp · 5m ago</span><small>12 / Regular</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="blur-word" style="margin-top:14px">
+      <div class="lbl">COLOR <b>AND</b> TYPOGRAPHY</div>
+      <div class="big">Syncbari</div>
+      <div class="over">Every conversation, one workspace.</div>
+      <p>The type scale stays small and steady: 14px Regular carries most of the product, so long inboxes and tables stay calm and easy to scan.</p>
+    </div>
+
+    <h3>Colour system</h3>
+    <div class="palette">
+      <div class="sw d wide" style="background:#F74608"><h5>Sync Orange</h5><div class="v"><span><b>HEX</b>#F74608</span><span><b>RGB</b>247, 70, 8</span><span><b>CMYK</b>0, 72, 97, 3</span></div></div>
+      <div class="sw d wide" style="background:#112420"><h5>Deep Pine</h5><div class="v"><span><b>HEX</b>#112420</span><span><b>RGB</b>17, 36, 32</span><span><b>CMYK</b>53, 0, 11, 86</span></div></div>
+      <div class="sw d" style="background:#41504D"><h5>Slate</h5><div class="v"><span><b>HEX</b>#41504D</span><span><b>RGB</b>65, 80, 77</span><span><b>CMYK</b>19, 0, 4, 69</span></div></div>
+      <div class="sw l" style="background:#FF8B6C"><h5>Ember</h5><div class="v"><span><b>HEX</b>#FF8B6C</span><span><b>RGB</b>255, 139, 108</span><span><b>CMYK</b>0, 45, 58, 0</span></div></div>
+      <div class="sw l" style="background:#FAFAFA;border:1px solid var(--line)"><h5>Mist</h5><div class="v"><span><b>HEX</b>#FAFAFA</span><span><b>RGB</b>250, 250, 250</span><span><b>CMYK</b>0, 0, 0, 2</span></div></div>
+      <div class="sw d" style="background:#606C6A"><h5>Sage</h5><div class="v"><span><b>HEX</b>#606C6A</span><span><b>RGB</b>96, 108, 106</span><span><b>CMYK</b>11, 0, 2, 58</span></div></div>
+    </div>
+    <p style="max-width:720px">Orange is kept for actions and highlights only: primary buttons, unread counts and the active state. Everything else sits on neutrals, so the one orange button on a screen is always the next step. Green and blue appear only as status colours (paid, connected, info).</p>
+
+    <h3>UI style</h3>
+    <div class="ui-kit">
+      <div class="kit"><h6>Buttons</h6><div class="kb"><span class="b p">Convert to Client</span><span class="b s">Connect</span><span class="b g">Cancel</span></div></div>
+      <div class="kit"><h6>Status</h6><div class="st"><span style="background:#E8F5E9;color:#2E7D32">Paid</span><span style="background:#FFF4E5;color:#B26A00">Unpaid</span><span style="background:#FDECEC;color:#C62828">Overdue</span><span style="background:#FFF0E9;color:#F74608">Lead</span><span style="background:#E3F2FD;color:#1565C0">Client</span></div></div>
+      <div class="kit"><h6>Channels</h6><div class="st"><span style="background:#E8F8EE;color:#128C4B">● WhatsApp</span><span style="background:#E6F0FF;color:#0A66D8">● Messenger</span><span style="background:#FDE8EF;color:#C2185B">● Instagram</span><span style="background:#FDECEA;color:#C5221F">● Gmail</span></div></div>
+    </div>
+
+    <h3>Brand in use</h3>
+    <div class="apps">
+      <div class="app phone">
+        <div class="ph"><div class="t">9:41</div>
+          <div class="icons">
+            <div><div class="ic"></div><div class="lab">Mail</div></div>
+            <div><div class="ic sb"><img src="assets/mark.svg" alt=""></div><div class="lab">Syncbari</div></div>
+            <div><div class="ic"></div><div class="lab">Calendar</div></div>
+            <div><div class="ic"></div><div class="lab">Notes</div></div>
+            <div><div class="ic"></div><div class="lab">Files</div></div>
+            <div><div class="ic"></div><div class="lab">Photos</div></div>
+          </div>
+          <div class="notif"><img src="assets/mark.svg" alt=""><div><b>New WhatsApp lead</b>Nusrat: What's the price for a logo?</div></div>
+        </div>
+      </div>
+      <div class="app poster"><img src="assets/mark-white.svg" alt="" style="height:40px;align-self:flex-start"><h4>One inbox for every channel.</h4><div class="row"><span>Leads · Clients · Projects · Payments</span><img src="assets/logo-mono-white.svg" alt="Syncbari"></div></div>
+      <div class="app cards"><div class="bc front"><img src="assets/logo.svg" alt=""><div class="n">Sabbir Hossain<small>Account Manager</small></div></div><div class="bc back"><img src="assets/mark.svg" alt=""><div class="n">syncbari.com<small>The operating system for modern agencies</small></div></div></div>
+      <div class="app social"><div class="hd"><span><img src="assets/mark.svg" alt=""></span>syncbari</div><div class="art"><div class="chs"><i style="background:#25D366"></i><i style="background:#0A7CFF"></i><i style="background:#E1306C"></i><i style="background:#EA4335"></i></div><h6>Stop switching apps.<br><em>Start closing clients.</em></h6></div></div>
+    </div>
+    <p class="caption" style="text-align:left">Brand applications are concept mockups I built to show the system in use. They are not shipped marketing assets.</p>
+  </div>
+</div></section>
+
+<!-- ============ WEBSITE ============ -->
+<section class="band reveal"><div class="wrap row">
+  <h2 class="label">Website</h2>
+  <div class="content content-wide">
+    <p class="lead" style="max-width:720px">I also designed the marketing website, which tells the same story in public.</p>
+    <p style="max-width:720px">The hero puts the real product front and centre. The integrations section shows every channel and payment method connecting into Syncbari. A five-step section walks through the flow, from capturing leads to getting paid.</p>
+    <div class="shot" style="margin-top:28px"><img src="assets/web-hero.png" alt="Syncbari website hero: The Operating System for Modern Agencies" loading="lazy"></div>
+    <div class="gal" style="margin-top:16px">
+      <div class="shot"><img src="assets/web-section.png" alt="Integrations section: WhatsApp, Messenger, Instagram, Gmail, bKash, Nagad, Stripe, SSLCommerz and more" loading="lazy"></div>
+      <div class="shot"><img src="assets/web-section-2.png" alt="From first conversation to final payment, five steps" loading="lazy"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ IMPACT ============ -->
+<section class="band alt reveal"><div class="wrap row">
+  <h2 class="label">Impact</h2>
+  <div class="content content-wide">
+    <p style="max-width:720px"><span class="status"><i></i>Live · used daily by our own team</span></p>
+    <p class="lead" style="max-width:720px">We dogfood Syncbari. Our own team runs its client communication on it every day.</p>
+    <p style="max-width:720px">That is where its value shows first. Conversations from every channel arrive in one place. Anyone on the team can pick up a client with the full context, and the manual Excel tracking is no longer needed. Usage numbers will come with the public rollout. For now, the clearest proof is that the team relies on it daily.</p>
+    <div class="stats">
+      <div class="stat"><b>6+</b><span>message channels in one inbox: WhatsApp, Messenger, Instagram, Gmail, custom email, website</span></div>
+      <div class="stat"><b>5</b><span>payment methods: bKash, Nagad, SSLCommerz, Stripe, bank</span></div>
+      <div class="stat"><b>0→1</b><span>designed from scratch: web app + marketing website</span></div>
+    </div>
+    <div class="praise">
+      <div class="card t1"><p class="big">Appreciated by the <em>CEO</em> for how it solves the agency's problem, and by the <em>Product Manager</em> for a complete product designed from scratch.</p></div>
+      <div class="card dark"><p style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#FF8B6C;font-weight:600">What the team gets</p><p style="margin-top:14px;font-size:16px;line-height:1.6">Fewer apps to switch between. One shared client record instead of personal memory and Excel sheets. A clear path from chat to invoice.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap next"><span style="color:var(--muted)">Next case study</span><a href="#">Sitebari →</a></div>
+
+<section class="cta"><div class="wrap">
+  <h2>Have a product that needs <span>clarity?</span></h2>
+  <p>Tarikul Islam · UI/UX &amp; Product Designer</p>
+  <a href="#">Let's work together</a>
+</div></section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('.shot img, .hero-media img').forEach(i=>i.addEventListener('click',()=>{lb.firstChild.src=i.src;lb.firstChild.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+if(location.search.includes('static'))document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>

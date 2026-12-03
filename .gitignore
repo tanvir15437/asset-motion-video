@@ -1,0 +1,46 @@
+# Secrets & tokens
+.figma-token
+.env
+.env.*
+*.local
+
+# macOS / OS & editor files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies, build artifacts & Remotion outputs
+node_modules/
+dist/
+out/
+.cache/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Rendered output videos (heavy binaries — regenerate from studio/)
+renders/
+
+# External reference videos & third-party skill source repos
+Reference video/
+Skills-Reference/
+UI:UX Skills Reference/
+
+# Browser automation profiles & temporary files
+**/.chrome-profile/
+tmp/
+
+# Personal CVs (contains personal contact info)
+assets/profile/cv/
+
+# Raw Figma JSON & intermediate dumps
+case-studies/*/figma/
+
+# Loose root scratch screenshots & duplicate root video
+/sitebari-*.png*
+/adsfixter-image.mp4

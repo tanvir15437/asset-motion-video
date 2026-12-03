@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncbari — Case Study · Tarikul Islam</title>
+<meta name="description" content="How I designed Syncbari, a multi-channel agency CRM: one inbox for every channel, from first message to final delivery.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== PROJECT THEME — Syncbari (from Figma) ===== */
+:root{
+  --font:"Plus Jakarta Sans", system-ui, sans-serif;
+  --accent:#F74608; --ember:#FF8B6C;
+  --ink:#112420; --slate:#41504D; --muted:#5C6966; --line:#E3E8E6;
+  --bg:#fff; --bg2:#F3F4F2; --bg3:#E9ECEA;
+  --me:#2B6FF0; --me-font:"Instrument Sans", system-ui, sans-serif;
+  --r:24px;
+  --shadow:0 1px 2px rgba(17,36,32,.05), 0 24px 60px -24px rgba(17,36,32,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:12px;z-index:20;max-width:1200px;margin:12px auto 0;padding:0 24px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px}
+.brand{font-family:var(--me-font);font-weight:700;font-size:16px;text-decoration:none}
+.brand span{color:var(--me)}
+.nav a.back{font-family:var(--me-font);font-size:14px;text-decoration:none;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+h1{font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.035em;max-width:16ch}
+h2 em{font-style:normal;color:var(--accent)}
+h3{font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em}
+.sub{font-size:18px;color:var(--muted);max-width:44ch}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:44px}
+.head .sub{justify-self:end}
+.sec{padding:120px 0}
+.sec.g{background:var(--bg2)}
+.sec.d{background:var(--ink);color:#fff}
+.sec.d .sub{color:#A9B5B2}
+.hero{background:#EFF0F2;padding:150px 0 0;margin-top:-62px;overflow:hidden}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero .logo{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.hero .logo img{height:26px;width:auto}
+.hero .lede{font-size:18px;color:var(--muted);max-width:34ch;padding-bottom:10px}
+.hero-shot{width:min(1100px,100%);margin:10px auto 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%);mask-composite:intersect}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.meta div{background:#EFF0F2;padding:22px 24px}
+.meta h4{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.meta p{font-size:15px;font-weight:500;line-height:1.45}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prob{border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid var(--line)}
+.prob .n{font-size:64px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.prob h4{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:18px}
+.prob p{font-size:15px;color:var(--muted);margin-top:6px}
+.prob.o{background:var(--accent);border-color:var(--accent);color:#fff}.prob.o .n{color:#fff}.prob.o p{color:#FFE0D3}
+.prob.k{background:var(--ink);border-color:var(--ink);color:#fff}.prob.k .n{color:var(--ember)}.prob.k p{color:#A9B5B2}
+.quotes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.q{border-radius:var(--r);padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.q .who{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
+.q p{font-size:19px;line-height:1.35;font-weight:500}
+.aha{margin-top:16px;border-radius:var(--r);padding:30px;background:var(--accent);display:flex;gap:24px;align-items:center}
+.aha b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.85}
+.aha p{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.bento,.dev{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;background:#fff}
+.tile img.cover{width:100%;height:100%;object-fit:cover}
+.tile .lbl{position:absolute;left:20px;top:18px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;z-index:2}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.lg{display:grid;place-items:center;min-height:280px}
+.lg.w{background:#fff}.lg.o{background:var(--accent);color:#fff}.lg.k{background:var(--ink);color:#fff}
+.lg.k .pat{position:absolute;inset:-20%;opacity:.05;background:url(assets/mark-white.svg) 0 0/64px repeat;transform:rotate(-12deg)}
+.lg img{position:relative}
+.type{background:#fff;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end;min-height:400px}
+.type .aa{font-size:clamp(120px,15vw,210px);font-weight:700;letter-spacing:-.06em;line-height:.8}
+.type .nm{font-size:22px;font-weight:600;margin-top:22px}
+.type .chars{font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:10px;line-height:1.8}
+.wts{list-style:none;display:grid;gap:12px}
+.wts li{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:20px}
+.wts li small{font-size:12px;font-weight:500;color:var(--muted)}
+.blur{background:#E4E9E7;min-height:300px;display:grid;place-items:center;text-align:center;padding:30px}
+.blur .w{font-size:clamp(90px,12vw,190px);font-weight:600;letter-spacing:-.05em;color:#fff;filter:blur(4px);line-height:1}
+.blur .o{position:absolute;inset:0;display:grid;place-content:center;gap:10px}
+.blur .o span{font-size:13px;font-weight:600;letter-spacing:.1em}
+.blur .o p{font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.25}
+.sw{padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));border-radius:18px}
+.sw h5{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.sw .v{font-size:11px;display:grid;gap:2px;opacity:.85}
+.sw .v b{font-weight:600;display:inline-block;width:40px;opacity:.7}
+.ph{border-radius:var(--r);overflow:hidden;background:var(--bg3)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.flow{display:grid;grid-template-columns:.75fr 1.6fr;gap:48px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.flow:first-of-type{border-top:0;padding-top:0}
+.flow.r{grid-template-columns:1.6fr .75fr}.flow.r .t{order:2}
+.flow .t .k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.flow .t h3{margin-top:10px}
+.flow .t p{font-size:16px;color:var(--muted);margin-top:12px}
+.screen{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.stage{border-radius:var(--r);padding:36px;background:linear-gradient(160deg,#FFE7DC,#FFF4EF)}
+.stage.k{background:linear-gradient(160deg,#1E3A34,#112420)}
+.stage.g{background:var(--bg3)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;line-height:1.3;background:#fff}
+.opt b{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(247,70,8,.14)}.opt.on b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:8px 24px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;max-width:1400px;margin:0 auto}
+.strip figure{flex:0 0 min(540px,82vw);scroll-snap-align:start}
+.strip figure img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.strip figcaption{font-size:14px;font-weight:600;margin-top:12px}
+.strip figcaption span{color:var(--accent);margin-right:8px}
+.wall-wrap{overflow:hidden;height:820px;position:relative;background:var(--ink)}
+.wall{position:absolute;left:50%;top:50%;width:2400px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;transform:translate(-50%,-50%) rotate(-12deg)}
+.wall .col{display:grid;gap:22px;align-content:start}
+.wall .col:nth-child(even){transform:translateY(-160px)}
+.wall img{border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.wall-wrap::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(17,36,32,.15) 30%,rgba(17,36,32,.92) 100%);pointer-events:none}
+.wall-title{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;z-index:2}
+.wall-title h2{margin:0 auto;max-width:none}
+.web-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.web-cols .c{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;max-height:1400px}
+.web-cols .c:nth-child(2){margin-top:90px}
+.web-cols .c:nth-child(3){margin-top:180px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border-radius:var(--r);padding:28px;background:#fff;border:1px solid var(--line);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.stat b{font-size:clamp(48px,5vw,72px);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.k{background:var(--ink);border-color:var(--ink);color:#fff}.stat.k span{color:#A9B5B2}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#E8F5E9;color:#2E7D32;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2E7D32;animation:p 1.8s infinite}
+@keyframes p{50%{opacity:.3}}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.team span{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.team span b{font-weight:600}
+.thanks{padding:140px 0 110px;text-align:center;overflow:hidden}
+.thanks .big{font-size:clamp(60px,11vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--accent)}
+.thanks .lines{height:40px;margin:22px auto 0;max-width:900px;background:repeating-linear-gradient(180deg,var(--line) 0 1px,transparent 1px 9px)}
+.next{display:flex;justify-content:space-between;align-items:center;padding:36px 24px;border-top:1px solid var(--line);max-width:1200px;margin:0 auto}
+.next a{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.next a:hover{color:var(--accent)}
+.cta{background:#0d0f14;color:#fff;padding:100px 0;text-align:center;font-family:var(--me-font)}
+.cta h2{font-family:var(--me-font);margin:0 auto;max-width:none;font-weight:600}
+.cta h2 span{color:var(--me)}
+.cta p{color:#a3a8b3;margin-top:12px}
+.cta a{display:inline-block;margin-top:28px;background:var(--me);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.sec.d .note{color:#8C9A97}
+img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(13,15,20,.9);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:min(1600px,100%);max-height:100%;border-radius:12px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.live i{animation:none}}
+@media (max-width:900px){
+  .head{grid-template-columns:1fr;gap:16px}.head .sub{justify-self:start}
+  .meta{grid-template-columns:1fr 1fr}
+  .probs,.quotes{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .aha{flex-direction:column;align-items:flex-start}
+  .bento>*,.dev>*{grid-column:span 12 !important}
+  .type{grid-template-columns:1fr}
+  .flow,.flow.r{grid-template-columns:1fr;gap:24px}.flow.r .t{order:0}
+  .stage{padding:16px}
+  .sec{padding:80px 0}
+  .wall-wrap{height:560px}.wall{width:1500px}
+  .web-cols{grid-template-columns:1fr 1fr}.web-cols .c:nth-child(3){display:none}.web-cols .c:nth-child(2){margin-top:60px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#">Tarikul <span>Islam</span></a>
+  <a class="back" href="#">All work</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="assets/logo.svg" alt="Syncbari"> · Agency CRM · Case study</div>
+    <div class="top">
+      <h1>One inbox for<br>every channel<em>.</em></h1>
+      <p class="lede">From the first WhatsApp message to the final invoice, in one workspace. Designed end to end, from scratch.</p>
+    </div>
+    <img class="hero-shot zoom" src="web/c-hand-laptop-hero.jpg" alt="Syncbari unified inbox on a laptop">
+  </div>
+  <div class="meta wrap" style="padding:0">
+    <div><h4>Role</h4><p>Product Designer<br>(sole designer)</p></div>
+    <div><h4>Timeline</h4><p>Aug 2026 – present<br>Live, used daily</p></div>
+    <div><h4>Scope</h4><p>Web app, onboarding,<br>marketing website</p></div>
+    <div><h4>Team</h4><p>1 PM · 3 full-stack devs<br>AdsFixter</p></div>
+  </div>
+</header>
+
+<section class="sec reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">The problem</span><h2 style="margin-top:16px">Six channels. Six inboxes. <em>One tired team.</em></h2></div>
+  <p class="sub">Agency staff answered clients on WhatsApp, Messenger, Instagram and email, then tracked everything by hand in Excel.</p></div>
+  <div class="probs" data-cap="problem">
+    <div class="prob o"><div class="n">01</div><div><h4>Constant app switching</h4><p>WhatsApp, Messenger, Meta tools, email. Messages got missed.</p></div></div>
+    <div class="prob"><div class="n">02</div><div><h4>Work stopped when someone was away</h4><p>A client's stage, budget and notes lived in one person's head.</p></div></div>
+    <div class="prob k"><div class="n">03</div><div><h4>Real clients lost in the noise</h4><p>Managers couldn't tell clients from dummy messages, so they used Excel.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec d reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow" style="color:var(--ember)">What I heard</span><h2 style="margin-top:16px">I talked to the people doing the work.</h2></div>
+  <p class="sub">Direct conversations with a teammate who handles client communication, and our manager. Small, but clear.</p></div>
+  <div data-cap="research"><div class="quotes">
+    <div class="q"><div class="who">Client communication</div><p>Switching between WhatsApp, Messenger and Meta all day is the biggest pain.</p></div>
+    <div class="q"><div class="who">Client communication</div><p>When I'm away, nobody knows where a client stands.</p></div>
+    <div class="q"><div class="who">Manager</div><p>I can't tell real clients from dummy messages, so I track them in Excel.</p></div>
+  </div>
+  <div class="aha"><b>The insight</b><p>Anyone who opens a chat should instantly see who it is, which channel, which stage, the budget and the notes.</p></div>
+  </div>
+  <p class="note">Quotes are paraphrased from my conversations.</p>
+</div></section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Visual language</span><h2 style="margin-top:16px">Before the screens: <em>one system.</em></h2></div>
+  <p class="sub">Colour from the logo's orange, a deep pine instead of black, one typeface everywhere. The logo was an existing asset; the system around it is my work.</p></div>
+  <div class="bento" data-cap="visual-language">
+    <div class="tile lg w s5"><span class="lbl" style="color:var(--muted)">Primary</span><img src="assets/logo.svg" alt="Syncbari logo" style="width:min(300px,72%)"></div>
+    <div class="tile lg o s3"><span class="lbl">On orange</span><img src="assets/logo-mono-white.svg" alt="" style="width:min(190px,78%)"></div>
+    <div class="tile lg k s4"><div class="pat"></div><span class="lbl">On deep pine</span><img src="assets/logo-white.svg" alt="" style="width:min(240px,78%)"></div>
+    <div class="tile type s8">
+      <div><span class="lbl" style="position:static;display:block;margin-bottom:16px;color:var(--muted)">Typography</span><div class="aa">Aa</div><div class="nm">Plus Jakarta Sans</div><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</div></div>
+      <ul class="wts"><li style="font-weight:400">Regular<small>Body · 14</small></li><li style="font-weight:500">Medium<small>Labels · 16</small></li><li style="font-weight:600">SemiBold<small>Titles · 24</small></li><li style="font-weight:700">Bold<small>Marketing · 56</small></li></ul>
+    </div>
+    <div class="tile blur s4"><div class="w">Sync</div><div class="o"><span>COLOR + TYPE</span><p>Every conversation,<br>one workspace.</p></div></div>
+    <div class="sw s4" style="background:#F74608;color:#fff"><h5>Sync Orange</h5><div class="v"><span><b>HEX</b>#F74608</span><span><b>RGB</b>247, 70, 8</span><span><b>CMYK</b>0, 72, 97, 3</span></div></div>
+    <div class="sw s4" style="background:#112420;color:#fff"><h5>Deep Pine</h5><div class="v"><span><b>HEX</b>#112420</span><span><b>RGB</b>17, 36, 32</span><span><b>CMYK</b>53, 0, 11, 86</span></div></div>
+    <div class="sw s2" style="background:#FF8B6C;color:var(--ink)"><h5>Ember</h5><div class="v"><span><b>HEX</b>#FF8B6C</span></div></div>
+    <div class="sw s2" style="background:#41504D;color:#fff"><h5>Slate</h5><div class="v"><span><b>HEX</b>#41504D</span></div></div>
+    <div class="tile s12" style="padding:20px"><span class="lbl" style="color:var(--muted)">Full colour scales · from my Figma style guide</span><img class="zoom" src="web/style-color.jpg" alt="Syncbari colour scales from the style guide" style="margin-top:22px;border-radius:10px"></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-phone-icon.jpg" alt="Syncbari app icon on a phone"></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-phone-splash.jpg" alt="Syncbari splash screen on a phone" style="object-position:50% 35%"></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-bottle.jpg" alt="Syncbari logo on a bottle" style="object-position:50% 62%"></div>
+  </div>
+  <p class="note">Brand mockups (phone, bottle) are concept applications I made to show the system. Not shipped merchandise.</p>
+</div></section>
+
+<section class="sec reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">The product</span><h2 style="margin-top:16px">One connected workspace.</h2></div>
+  <p class="sub">Dashboard, inbox, clients, projects, invoices and team, built on the same patterns.</p></div>
+  <div class="dev" data-cap="system">
+    <div class="ph" style="grid-column:span 7"><img class="zoom" src="web/c-monitor.jpg" alt="Syncbari dashboard on a desktop monitor" style="object-position:50% 25%"></div>
+    <div style="grid-column:span 5;display:grid;gap:16px">
+      <div class="ph" style="aspect-ratio:4/3"><img class="zoom" src="web/c-laptop-stand.jpg" alt="Invoices page on a laptop"></div>
+      <div class="ph" style="aspect-ratio:4/3"><img class="zoom" src="web/c-ipad-table.jpg" alt="Inbox with payments on an iPad" style="object-position:50% 55%"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Key flows</span><h2 style="margin-top:16px">From first message to <em>final payment.</em></h2></div>
+  <p class="sub">Six flows that carry the product. Click any screen to zoom.</p></div>
+
+  <div class="flow">
+    <div class="t"><span class="k">01 · Unified inbox</span><h3>Every channel in one list</h3><p>A small channel icon on each avatar shows where a message came from, without opening it. Filter by channel when you need focus.</p>
+      <div class="opts"><div class="opt"><b>Option A</b>Tab per channel</div><div class="opt"><b>Option B</b>One list, no cue</div><div class="opt on"><b>Shipped</b>One list + icon + filter</div></div></div>
+    <div class="stage" data-cap="flow-inbox"><img class="screen zoom" src="web/b-inbox.jpg" alt="Syncbari unified inbox"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">02 · Lead → client</span><h3>Convert without leaving the chat</h3><p>The form opens beside the conversation. Source, stage and budget stay with the client, so no one has to ask again.</p></div>
+    <div class="stage k" data-cap="flow-lead"><img class="screen zoom" src="web/b-inbox-convert-to-client.jpg" alt="Convert to client form beside the chat"></div>
+  </div>
+
+  <div class="flow">
+    <div class="t"><span class="k">03 · Projects</span><h3>A project page anyone can read</h3><p>Progress, budget, team and next steps at the top. Plain tabs for deliverables, tasks, invoices and files, so non-technical clients understand it too.</p></div>
+    <div class="stage g" data-cap="flow-project"><img class="screen zoom" src="web/project-details.jpg" alt="Project details overview"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">04 · Invoices &amp; payments</span><h3>Invoice and get paid in one place</h3><p>Custom invoices with a payment link. Agencies connect the methods their clients use.</p><div class="chips"><span>bKash</span><span>Nagad</span><span>SSLCommerz</span><span>Stripe</span><span>Bank</span></div></div>
+    <div class="stage" data-cap="flow-invoice"><img class="screen zoom" src="web/invoices.jpg" alt="Invoices page"></div>
+  </div>
+
+  <div class="flow">
+    <div class="t"><span class="k">05 · Team &amp; roles</span><h3>Access is set at the invite</h3><p>Pick a role (Admin, Manager, Team leader, Team member) and review a module-by-module permission matrix in the same step.</p></div>
+    <div class="stage k" data-cap="flow-team"><img class="screen zoom" src="web/b-team-invite.jpg" alt="Add team member with permission matrix"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">06 · Channels</span><h3>Connect a channel in one click</h3><p>WhatsApp, Messenger, Instagram, Gmail, MailBari, Zoho, custom mail and website, each with a clear status.</p></div>
+    <div class="ph" style="aspect-ratio:1/1" data-cap="flow-channels"><img class="zoom" src="web/c-laptop-lap.jpg" alt="Channels settings on a laptop" style="object-position:50% 30%"></div>
+  </div>
+</div></section>
+
+<section class="sec reveal" style="padding-bottom:90px">
+  <div class="wrap"><div class="head"><div><span class="eyebrow">Onboarding</span><h2 style="margin-top:16px">Set up in five steps.</h2></div>
+  <p class="sub">Account → business → team → channels → payments. Scroll sideways →</p></div></div>
+  <div class="strip">
+    <figure><img class="zoom" src="web/onb-signup.jpg" alt="Sign up"><figcaption><span>01</span>Create your account</figcaption></figure>
+    <figure><img class="zoom" src="web/onb-setup-business.jpg" alt="Set up your business"><figcaption><span>02</span>Set up your business</figcaption></figure>
+    <figure><img class="zoom" src="web/onb-invite.jpg" alt="Invite your team"><figcaption><span>03</span>Invite your team</figcaption></figure>
+    <figure><img class="zoom" src="web/onb-connect-channels.jpg" alt="Connect your channels"><figcaption><span>04</span>Connect your channels</figcaption></figure>
+    <figure><img class="zoom" src="web/onb-whatsapp.jpg" alt="Connect WhatsApp Business"><figcaption><span>05</span>Connect WhatsApp</figcaption></figure>
+    <figure><img class="zoom" src="web/onb-payment.jpg" alt="Set up payment methods"><figcaption><span>06</span>Payment methods</figcaption></figure>
+  </div>
+</section>
+
+<section class="wall-wrap reveal" data-cap="wall">
+  <div class="wall">
+    <div class="col"><img src="web/dashboard-overview.jpg" alt=""><img src="web/project-tasks.jpg" alt=""><img src="web/settings-payment-bkash.jpg" alt=""><img src="web/team.jpg" alt=""></div>
+    <div class="col"><img src="web/projects.jpg" alt=""><img src="web/support-tickets.jpg" alt=""><img src="web/onb-setup-business.jpg" alt=""><img src="web/onb-invite.jpg" alt=""></div>
+    <div class="col"><img src="web/invoices.jpg" alt=""><img src="web/settings-channels.jpg" alt=""><img src="web/project-tasks.jpg" alt=""><img src="web/project-details.jpg" alt=""></div>
+    <div class="col"><img src="web/settings-crm-whatsapp.jpg" alt=""><img src="web/project-details.jpg" alt=""><img src="web/settings-payment-stripe.jpg" alt=""><img src="web/first-time-user.jpg" alt=""></div>
+    <div class="col"><img src="web/team-invite.jpg" alt=""><img src="web/onb-payment.jpg" alt=""><img src="web/dashboard-overview.jpg" alt=""><img src="web/projects.jpg" alt=""></div>
+  </div>
+  <div class="wall-title"><span class="eyebrow" style="color:var(--ember)">Behind the flows</span><h2 style="margin-top:12px">150+ screens designed.</h2></div>
+</section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Marketing website</span><h2 style="margin-top:16px">The same story, <em>in public.</em></h2></div>
+  <p class="sub">Homepage, pricing, about, features and more. The real product is the hero.</p></div>
+  <div class="dev" style="margin-bottom:18px" data-cap="website-devices">
+    <div class="ph" style="grid-column:span 7"><img class="zoom" src="web/c-hand-ipad.jpg" alt="Syncbari website on an iPad"></div>
+    <div class="ph" style="grid-column:span 5;background:#fff;padding:18px;position:relative"><div style="position:absolute;inset:18px;overflow:hidden;border-radius:10px"><img class="zoom" src="web/web-pricing-full.jpg" alt="Pricing page" style="height:auto"></div></div>
+  </div>
+  <div class="web-cols" data-cap="website-pages">
+    <div class="c"><img class="zoom" src="web/home-0.jpg" alt="Homepage part 1"></div>
+    <div class="c"><img class="zoom" src="web/home-1.jpg" alt="Homepage part 2"></div>
+    <div class="c"><img class="zoom" src="web/home-2.jpg" alt="Homepage part 3"></div>
+  </div>
+</div></section>
+
+<section class="sec reveal"><div class="wrap">
+  <span class="live"><i></i>Live · used daily by our own team</span>
+  <div class="head" style="margin-bottom:36px"><div><span class="eyebrow">Impact</span><h2 style="margin-top:16px">We run our own agency on it.</h2></div>
+  <p class="sub">Every channel in one place, anyone can pick up any client, and the Excel sheet is gone. Usage numbers come with the public rollout.</p></div>
+  <div class="stats" data-cap="impact">
+    <div class="stat"><b>6+</b><span>message channels in one inbox</span></div>
+    <div class="stat"><b>5</b><span>payment methods, local and global</span></div>
+    <div class="stat"><b>0→1</b><span>designed from scratch: app, onboarding, website</span></div>
+    <div class="stat k"><b style="color:var(--ember)">CEO</b><span>and PM appreciated the problem-solving and the complete design</span></div>
+  </div>
+  <div class="team"><span><b>Tarikul Islam</b> · Product Designer</span><span><b>Mosarof Hossain</b> · Product Manager</span><span><b>Saiful Islam</b> · Developer</span><span><b>Hasan Rafi Ahmed</b> · Developer</span><span><b>Hafsa Rashid</b> · Developer</span></div>
+  <p class="note">Screens show fictional data. The Figma files themselves are not shared.</p>
+</div></section>
+
+<section class="thanks reveal"><div class="wrap">
+  <div class="big">Thank you<br>for scrolling!</div>
+  <div class="lines"></div>
+</div></section>
+
+<div class="next"><span style="color:var(--muted)">Next case study</span><a href="#">Sitebari →</a></div>
+<section class="cta"><div class="wrap">
+  <h2>Have a product that needs <span>clarity?</span></h2>
+  <p>Tarikul Islam · UI/UX &amp; Product Designer</p>
+  <a href="#">Let's work together</a>
+</div></section>
+
+
+<div data-cap="onboarding" class="capgrid" style="display:none;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;max-width:1200px">
+  <img src="web/onb-signup.jpg" alt=""><img src="web/onb-setup-business.jpg" alt=""><img src="web/onb-invite.jpg" alt="">
+  <img src="web/onb-connect-channels.jpg" alt=""><img src="web/onb-whatsapp.jpg" alt=""><img src="web/onb-payment.jpg" alt="">
+</div>
+<style>.capgrid img{border-radius:12px;border:1px solid var(--line)}</style>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('img.zoom').forEach(i=>i.addEventListener('click',()=>{lb.firstChild.src=i.src;lb.firstChild.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+if(location.search.includes('static'))document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>

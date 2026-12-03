@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailBari — Case Study · Tarikul Islam</title>
+<meta name="description" content="How I designed MailBari, a business email platform that feels familiar from the first click.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== PROJECT THEME — MailBari (from Figma) ===== */
+:root{
+  --font:"Instrument Sans", system-ui, sans-serif;
+  --accent:#F74608; --ember:#FBAA8D;
+  --ink:#121F30; --slate:#3D2219; --muted:#6E625E; --line:#ECE9E8;
+  --bg:#fff; --bg2:#FFF9F6; --bg3:#F3F1F0;
+  --me:#2B6FF0; --me-font:"Instrument Sans", system-ui, sans-serif;
+  --r:24px;
+  --shadow:0 1px 2px rgba(18,31,48,.05), 0 24px 60px -24px rgba(18,31,48,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:12px;z-index:20;max-width:1200px;margin:12px auto 0;padding:0 24px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 20px}
+.brand{font-family:var(--me-font);font-weight:700;font-size:16px;text-decoration:none}
+.brand span{color:var(--me)}
+.nav a.back{font-family:var(--me-font);font-size:14px;text-decoration:none;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+h1{font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.035em;max-width:16ch}
+h2 em{font-style:normal;color:var(--accent)}
+h3{font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em}
+.sub{font-size:18px;color:var(--muted);max-width:44ch}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:44px}
+.head .sub{justify-self:end}
+.sec{padding:120px 0}
+.sec.g{background:var(--bg2)}
+.sec.d{background:var(--ink);color:#fff}
+.sec.d .sub{color:#A9B5B2}
+.hero{background:#EFF0F2;padding:150px 0 0;margin-top:-62px;overflow:hidden}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero .logo{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:22px}
+.hero .logo img{height:26px;width:auto}
+.hero .lede{font-size:18px;color:var(--muted);max-width:34ch;padding-bottom:10px}
+.hero-shot{width:min(1100px,100%);margin:10px auto 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%);mask-composite:intersect}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.meta div{background:#EFF0F2;padding:22px 24px}
+.meta h4{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.meta p{font-size:15px;font-weight:500;line-height:1.45}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prob{border-radius:var(--r);padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid var(--line)}
+.prob .n{font-size:64px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.prob h4{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-top:18px}
+.prob p{font-size:15px;color:var(--muted);margin-top:6px}
+.prob.o{background:var(--accent);border-color:var(--accent);color:#fff}.prob.o .n{color:#fff}.prob.o p{color:#FFE0D3}
+.prob.k{background:var(--ink);border-color:var(--ink);color:#fff}.prob.k .n{color:var(--ember)}.prob.k p{color:#A9B5B2}
+.quotes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.q{border-radius:var(--r);padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.q .who{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
+.q p{font-size:19px;line-height:1.35;font-weight:500}
+.aha{margin-top:16px;border-radius:var(--r);padding:30px;background:var(--accent);display:flex;gap:24px;align-items:center}
+.aha b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.85}
+.aha p{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.bento,.dev{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;background:#fff}
+.tile img.cover{width:100%;height:100%;object-fit:cover}
+.tile .lbl{position:absolute;left:20px;top:18px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;z-index:2}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.lg{display:grid;place-items:center;min-height:280px}
+.lg.w{background:#fff}.lg.o{background:var(--accent);color:#fff}.lg.k{background:var(--ink);color:#fff}
+.lg.k .pat{position:absolute;inset:-20%;opacity:.05;background:url(assets/mark-white.svg) 0 0/64px repeat;transform:rotate(-12deg)}
+.lg img{position:relative}
+.type{background:#fff;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end;min-height:400px}
+.type .aa{font-size:clamp(120px,15vw,210px);font-weight:700;letter-spacing:-.06em;line-height:.8}
+.type .nm{font-size:22px;font-weight:600;margin-top:22px}
+.type .chars{font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:10px;line-height:1.8}
+.wts{list-style:none;display:grid;gap:12px}
+.wts li{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:20px}
+.wts li small{font-size:12px;font-weight:500;color:var(--muted)}
+.blur{background:#E4E9E7;min-height:300px;display:grid;place-items:center;text-align:center;padding:30px}
+.blur .w{font-size:clamp(90px,12vw,190px);font-weight:600;letter-spacing:-.05em;color:#fff;filter:blur(4px);line-height:1}
+.blur .o{position:absolute;inset:0;display:grid;place-content:center;gap:10px}
+.blur .o span{font-size:13px;font-weight:600;letter-spacing:.1em}
+.blur .o p{font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.25}
+.sw{padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));border-radius:18px}
+.sw h5{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.sw .v{font-size:11px;display:grid;gap:2px;opacity:.85}
+.sw .v b{font-weight:600;display:inline-block;width:40px;opacity:.7}
+.ph{border-radius:var(--r);overflow:hidden;background:var(--bg3)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.flow{display:grid;grid-template-columns:.75fr 1.6fr;gap:48px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.flow:first-of-type{border-top:0;padding-top:0}
+.flow.r{grid-template-columns:1.6fr .75fr}.flow.r .t{order:2}
+.flow .t .k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.flow .t h3{margin-top:10px}
+.flow .t p{font-size:16px;color:var(--muted);margin-top:12px}
+.screen{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.stage{border-radius:var(--r);padding:36px;background:linear-gradient(160deg,#FFE7DC,#FFF4EF)}
+.stage.k{background:linear-gradient(160deg,#1E3A34,#112420)}
+.stage.g{background:var(--bg3)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;line-height:1.3;background:#fff}
+.opt b{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.opt.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(247,70,8,.14)}.opt.on b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:8px 24px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;max-width:1400px;margin:0 auto}
+.strip figure{flex:0 0 min(540px,82vw);scroll-snap-align:start}
+.strip figure img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.strip figcaption{font-size:14px;font-weight:600;margin-top:12px}
+.strip figcaption span{color:var(--accent);margin-right:8px}
+.wall-wrap{overflow:hidden;height:820px;position:relative;background:var(--ink)}
+.wall{position:absolute;left:50%;top:50%;width:2400px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;transform:translate(-50%,-50%) rotate(-12deg)}
+.wall .col{display:grid;gap:22px;align-content:start}
+.wall .col:nth-child(even){transform:translateY(-160px)}
+.wall img{border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.wall-wrap::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(17,36,32,.15) 30%,rgba(17,36,32,.92) 100%);pointer-events:none}
+.wall-title{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;z-index:2}
+.wall-title h2{margin:0 auto;max-width:none}
+.web-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.web-cols .c{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;max-height:1400px}
+.web-cols .c:nth-child(2){margin-top:90px}
+.web-cols .c:nth-child(3){margin-top:180px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border-radius:var(--r);padding:28px;background:#fff;border:1px solid var(--line);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.stat b{font-size:clamp(48px,5vw,72px);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.k{background:var(--ink);border-color:var(--ink);color:#fff}.stat.k span{color:#A9B5B2}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#E8F5E9;color:#2E7D32;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2E7D32;animation:p 1.8s infinite}
+@keyframes p{50%{opacity:.3}}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.team span{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.team span b{font-weight:600}
+.thanks{padding:140px 0 110px;text-align:center;overflow:hidden}
+.thanks .big{font-size:clamp(60px,11vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--accent)}
+.thanks .lines{height:40px;margin:22px auto 0;max-width:900px;background:repeating-linear-gradient(180deg,var(--line) 0 1px,transparent 1px 9px)}
+.next{display:flex;justify-content:space-between;align-items:center;padding:36px 24px;border-top:1px solid var(--line);max-width:1200px;margin:0 auto}
+.next a{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.next a:hover{color:var(--accent)}
+.cta{background:#0d0f14;color:#fff;padding:100px 0;text-align:center;font-family:var(--me-font)}
+.cta h2{font-family:var(--me-font);margin:0 auto;max-width:none;font-weight:600}
+.cta h2 span{color:var(--me)}
+.cta p{color:#a3a8b3;margin-top:12px}
+.cta a{display:inline-block;margin-top:28px;background:var(--me);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.sec.d .note{color:#8C9A97}
+img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(13,15,20,.9);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:min(1600px,100%);max-height:100%;border-radius:12px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.live i{animation:none}}
+@media (max-width:900px){
+  .head{grid-template-columns:1fr;gap:16px}.head .sub{justify-self:start}
+  .meta{grid-template-columns:1fr 1fr}
+  .probs,.quotes{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .aha{flex-direction:column;align-items:flex-start}
+  .bento>*,.dev>*{grid-column:span 12 !important}
+  .type{grid-template-columns:1fr}
+  .flow,.flow.r{grid-template-columns:1fr;gap:24px}.flow.r .t{order:0}
+  .stage{padding:16px}
+  .sec{padding:80px 0}
+  .wall-wrap{height:560px}.wall{width:1500px}
+  .web-cols{grid-template-columns:1fr 1fr}.web-cols .c:nth-child(3){display:none}.web-cols .c:nth-child(2){margin-top:60px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="#">Tarikul <span>Islam</span></a>
+  <a class="back" href="#">All work</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="assets/logo-dark.svg" alt="MailBari"> · Business email · Case study</div>
+    <div class="top">
+      <h1>Business email<br>that feels familiar<em>.</em></h1>
+      <p class="lede">A custom email platform for businesses. Webmail, domain onboarding and website, designed end to end.</p>
+    </div>
+    <img class="hero-shot zoom" src="web/c-hand-laptop-hero.jpg" alt="MailBari inbox on a laptop">
+  </div>
+  <div class="meta wrap" style="padding:0">
+    <div><h4>Role</h4><p>Product Designer<br>(UX research + UI)</p></div>
+    <div><h4>Company</h4><p>AdsFixter<br>2026</p></div>
+    <div><h4>Scope</h4><p>Webmail, domain onboarding,<br>marketing website</p></div>
+    <div><h4>Result</h4><p>100+ users<br>150+ custom emails</p></div>
+  </div>
+</header>
+
+<section class="sec reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">The problem</span><h2 style="margin-top:16px">New email tool. <em>Same old habits.</em></h2></div>
+  <p class="sub">Teams already know how email works. A business email product that makes them relearn it will lose them on day one.</p></div>
+  <div class="probs" data-cap="problem">
+    <div class="prob o"><div class="n">01</div><div><h4>Everyone already knows email</h4><p>Folders, stars, drafts and compose live in the same places in every inbox people use.</p></div></div>
+    <div class="prob"><div class="n">02</div><div><h4>Switching can’t slow the team</h4><p>Moving to a custom domain should feel like an upgrade, not a training session.</p></div></div>
+    <div class="prob k"><div class="n">03</div><div><h4>Business needs on top</h4><p>Custom domains, labels and team setup, without adding clutter to the inbox.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec d reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow" style="color:var(--ember)">Approach</span><h2 style="margin-top:16px">Familiar first, then better.</h2></div>
+  <p class="sub">I started with a competitor analysis of existing business email tools, then set three principles for every screen.</p></div>
+  <div data-cap="research"><div class="quotes">
+    <div class="q"><div class="who">Principle 01</div><p>Keep the layout people already trust: folders left, list in the middle, actions on top.</p></div>
+    <div class="q"><div class="who">Principle 02</div><p>Make the custom domain the hero of the experience, not a hidden setting.</p></div>
+    <div class="q"><div class="who">Principle 03</div><p>Hide the technical parts (DNS, TXT, MX) behind a guided, step-by-step setup.</p></div>
+  </div>
+  <div class="aha"><b>The idea</b><p>If it looks like the inbox you know, you start working in minutes. The difference is in the details.</p></div></div>
+</div></section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Visual language</span><h2 style="margin-top:16px">Before the screens: <em>one system.</em></h2></div>
+  <p class="sub">Signal orange for action, a deep midnight navy for the sidebar, warm cream surfaces, and Instrument Sans everywhere. The logo was an existing asset; the system around it is my work.</p></div>
+  <div class="bento" data-cap="visual-language">
+    <div class="tile lg w s5" style="background:#FFF9F6"><span class="lbl" style="color:var(--muted)">Primary</span><img src="assets/logo-dark.svg" alt="MailBari logo" style="width:min(300px,72%)"></div>
+    <div class="tile lg o s3"><span class="lbl">On orange</span><img src="assets/logo-mono-white.svg" alt="" style="width:min(190px,78%)"></div>
+    <div class="tile lg k s4"><div class="pat"></div><span class="lbl">On midnight</span><img src="assets/logo-white.svg" alt="" style="width:min(240px,78%)"></div>
+    <div class="tile type s8">
+      <div><span class="lbl" style="position:static;display:block;margin-bottom:16px;color:var(--muted)">Typography</span><div class="aa">Aa</div><div class="nm">Instrument Sans</div><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</div></div>
+      <ul class="wts"><li style="font-weight:400">Regular<small>Mail list · 14</small></li><li style="font-weight:500">Medium<small>Senders · 14</small></li><li style="font-weight:600">SemiBold<small>Titles · 24</small></li><li style="font-weight:700">Bold<small>Marketing · 56</small></li></ul>
+    </div>
+    <div class="tile blur s4"><div class="w">Mail</div><div class="o"><span>COLOR + TYPE</span><p>Professional email,<br>better collaboration.</p></div></div>
+    <div class="sw s4" style="background:#F74608;color:#fff"><h5>Signal Orange</h5><div class="v"><span><b>HEX</b>#F74608</span><span><b>RGB</b>247, 70, 8</span><span><b>CMYK</b>0, 72, 97, 3</span></div></div>
+    <div class="sw s4" style="background:#121F30;color:#fff"><h5>Midnight</h5><div class="v"><span><b>HEX</b>#121F30</span><span><b>RGB</b>18, 31, 48</span><span><b>CMYK</b>63, 35, 0, 81</span></div></div>
+    <div class="sw s2" style="background:#FFF9F6;color:#3D2219;border:1px solid var(--line)"><h5>Cream</h5><div class="v"><span><b>HEX</b>#FFF9F6</span></div></div>
+    <div class="sw s2" style="background:#3D2219;color:#fff"><h5>Espresso</h5><div class="v"><span><b>HEX</b>#3D2219</span></div></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-phone-icon.jpg" alt="MailBari app icon on a phone"></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-phone-splash.jpg" alt="MailBari splash screen on a phone" style="object-position:50% 35%"></div>
+    <div class="tile s4" style="aspect-ratio:1"><img class="cover zoom" src="web/c-bottle.jpg" alt="MailBari logo on a bottle" style="object-position:50% 62%"></div>
+  </div>
+  <p class="note">Brand mockups (phone, bottle) are concept applications I made to show the system. Not shipped merchandise.</p>
+</div></section>
+
+<section class="sec reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">The product</span><h2 style="margin-top:16px">Your domain. Your inbox.</h2></div>
+  <p class="sub">Webmail, compose, labels and domain setup, all on the same patterns.</p></div>
+  <div class="dev" data-cap="system">
+    <div class="ph" style="grid-column:span 7"><img class="zoom" src="web/c-monitor.jpg" alt="Compose on a desktop monitor" style="object-position:50% 25%"></div>
+    <div style="grid-column:span 5;display:grid;gap:16px">
+      <div class="ph" style="aspect-ratio:4/3"><img class="zoom" src="web/c-laptop-stand.jpg" alt="DNS setup on a laptop"></div>
+      <div class="ph" style="aspect-ratio:4/3"><img class="zoom" src="web/c-ipad-table.jpg" alt="Bulk selection on an iPad" style="object-position:50% 55%"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Key flows</span><h2 style="margin-top:16px">Everything where <em>you expect it.</em></h2></div>
+  <p class="sub">Six flows that make MailBari feel familiar. Click any screen to zoom.</p></div>
+
+  <div class="flow">
+    <div class="t"><span class="k">01 · Inbox</span><h3>An inbox that feels like home</h3><p>Folders on the left, the list in the middle, actions on top. Unread mail is bold, starred mail is orange, and labels show at a glance.</p></div>
+    <div class="stage" data-cap="flow-inbox"><img class="screen zoom" src="web/inbox.jpg" alt="MailBari inbox"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">02 · Compose</span><h3>Write without thinking</h3><p>Compose opens as a familiar floating window, so you can keep reading while you write. Formatting, attachments and send are where your hand expects them.</p></div>
+    <div class="stage k" data-cap="flow-lead"><img class="screen zoom" src="web/compose.jpg" alt="Compose window"></div>
+  </div>
+
+  <div class="flow">
+    <div class="t"><span class="k">03 · Labels</span><h3>Organise mail your way</h3><p>Create a label with a name and a colour in one small dialog, then manage every label from one page.</p></div>
+    <div class="stage g" data-cap="flow-project"><img class="screen zoom" src="web/add-label.jpg" alt="Add new label dialog"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">04 · Bulk actions</span><h3>Clean up many mails at once</h3><p>Select mails and the toolbar changes to archive, spam, delete, mark as read, move and label.</p></div>
+    <div class="stage" data-cap="flow-invoice"><img class="screen zoom" src="web/mail-selected.jpg" alt="Bulk selection toolbar"></div>
+  </div>
+
+  <div class="flow">
+    <div class="t"><span class="k">05 · Verify your domain</span><h3>DNS, explained step by step</h3><p>MailBari detects the DNS provider, shows the exact TXT record to copy, and explains where to add it. No email admin needed.</p></div>
+    <div class="stage k" data-cap="flow-team"><img class="screen zoom" src="web/domain-4.jpg" alt="Verify domain ownership"></div>
+  </div>
+
+  <div class="flow r">
+    <div class="t"><span class="k">06 · Connect your domain</span><h3>Every record, one checklist</h3><p>MX, SPF and DKIM records in one table with copy buttons and live status, so owners can see what is done and what is next.</p></div>
+    <div class="stage g" data-cap="flow-channels"><img class="screen zoom" src="web/domain-10.jpg" alt="DNS records checklist"></div>
+  </div>
+</div></section>
+
+<section class="sec reveal" style="padding-bottom:90px">
+  <div class="wrap"><div class="head"><div><span class="eyebrow">Onboarding</span><h2 style="margin-top:16px">From sign-up to first mail.</h2></div>
+  <p class="sub">Account → domain → verify → records → users → done. Scroll sideways →</p></div></div>
+  <div class="strip">
+    <figure><img class="zoom" src="web/signup.jpg" alt="Sign up"><figcaption><span>01</span>Create your workspace</figcaption></figure>
+    <figure><img class="zoom" src="web/domain-1.jpg" alt="Welcome"><figcaption><span>02</span>Use your own domain</figcaption></figure>
+    <figure><img class="zoom" src="web/domain-3.jpg" alt="Domain added"><figcaption><span>03</span>Domain added</figcaption></figure>
+    <figure><img class="zoom" src="web/domain-4.jpg" alt="Verify domain"><figcaption><span>04</span>Verify ownership</figcaption></figure>
+    <figure><img class="zoom" src="web/domain-10.jpg" alt="DNS records"><figcaption><span>05</span>Add DNS records</figcaption></figure>
+    <figure><img class="zoom" src="web/domain-11.jpg" alt="All verified"><figcaption><span>06</span>All records verified</figcaption></figure>
+  </div>
+</section>
+
+<section class="wall-wrap reveal" data-cap="wall" style="background:#121F30">
+  <div class="wall">
+    <div class="col"><img src="web/allmail.jpg" alt=""><img src="web/domain-5.jpg" alt=""><img src="web/starred.jpg" alt=""><img src="web/compose-3.jpg" alt=""></div>
+    <div class="col"><img src="web/manage-labels.jpg" alt=""><img src="web/signin.jpg" alt=""><img src="web/sent.jpg" alt=""><img src="web/domain-9.jpg" alt=""></div>
+    <div class="col"><img src="web/inbox-empty.jpg" alt=""><img src="web/domain-2.jpg" alt=""><img src="web/mail-selected-2.jpg" alt=""><img src="web/domain-3.jpg" alt=""></div>
+    <div class="col"><img src="web/domain-11.jpg" alt=""><img src="web/add-label.jpg" alt=""><img src="web/inbox.jpg" alt=""><img src="web/signup.jpg" alt=""></div>
+    <div class="col"><img src="web/compose.jpg" alt=""><img src="web/domain-1.jpg" alt=""><img src="web/manage-labels.jpg" alt=""><img src="web/starred.jpg" alt=""></div>
+  </div>
+  <div class="wall-title"><span class="eyebrow" style="color:var(--ember)">Behind the flows</span><h2 style="margin-top:12px">Every state designed.</h2></div>
+</section>
+
+<section class="sec g reveal"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Marketing website</span><h2 style="margin-top:16px">Business email, <em>sold simply.</em></h2></div>
+  <p class="sub">Features, a 3-step setup, security, pricing and trust, with the real product as the hero.</p></div>
+  <div class="dev" style="margin-bottom:18px" data-cap="website-devices">
+    <div class="ph" style="grid-column:span 7"><img class="zoom" src="web/c-hand-ipad.jpg" alt="MailBari website on an iPad"></div>
+    <div class="ph" style="grid-column:span 5;background:#fff;padding:18px;position:relative"><div style="position:absolute;inset:18px;overflow:hidden;border-radius:10px"><img class="zoom" src="web/web-image.jpg" alt="Website visual" style="height:100%;object-fit:cover"></div></div>
+  </div>
+  <div class="web-cols" data-cap="website-pages">
+    <div class="c"><img class="zoom" src="web/home-0.jpg" alt="Homepage part 1"></div>
+    <div class="c"><img class="zoom" src="web/home-1.jpg" alt="Homepage part 2"></div>
+    <div class="c"><img class="zoom" src="web/home-2.jpg" alt="Homepage part 3"></div>
+  </div>
+  <p class="note">The full-page design uses “Mailora”, an early concept name for MailBari.</p>
+</div></section>
+
+<section class="sec reveal"><div class="wrap">
+  <span class="live"><i></i>Live · real businesses on custom domains</span>
+  <div class="head" style="margin-bottom:36px"><div><span class="eyebrow">Impact</span><h2 style="margin-top:16px">Real businesses, real mailboxes.</h2></div>
+  <p class="sub">Businesses set up their own domains and send email from MailBari every day.</p></div>
+  <div class="stats" data-cap="impact">
+    <div class="stat"><b>100+</b><span>users on MailBari</span></div>
+    <div class="stat"><b>150+</b><span>custom emails created</span></div>
+    <div class="stat"><b>0→1</b><span>webmail, onboarding and website from scratch</span></div>
+    <div class="stat k"><b style="color:var(--ember)">6</b><span>guided steps from sign-up to verified domain</span></div>
+  </div>
+  <p class="note">Screens show sample data.</p>
+</div></section>
+
+<section class="thanks reveal"><div class="wrap">
+  <div class="big">Thank you<br>for scrolling!</div>
+  <div class="lines"></div>
+</div></section>
+
+<div class="next"><span style="color:var(--muted)">Next case study</span><a href="#">Syncbari →</a></div>
+<section class="cta"><div class="wrap">
+  <h2>Have a product that needs <span>clarity?</span></h2>
+  <p>Tarikul Islam · UI/UX &amp; Product Designer</p>
+  <a href="#">Let's work together</a>
+</div></section>
+
+<div data-cap="onboarding" class="capgrid" style="display:none;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;max-width:1200px">
+  <img src="web/signup.jpg" alt=""><img src="web/domain-1.jpg" alt=""><img src="web/domain-3.jpg" alt="">
+  <img src="web/domain-4.jpg" alt=""><img src="web/domain-10.jpg" alt=""><img src="web/domain-11.jpg" alt="">
+</div>
+<style>.capgrid img{border-radius:12px;border:1px solid var(--line)}</style>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('img.zoom').forEach(i=>i.addEventListener('click',()=>{lb.firstChild.src=i.src;lb.firstChild.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+if(location.search.includes('static'))document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>
