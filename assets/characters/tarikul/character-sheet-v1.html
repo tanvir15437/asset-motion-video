@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tarikul — Character sheet v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#2B6FF0; --ink:#0E1424; --ink2:#475069; --paper:#F6F8FC; --line:#E4E8F0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Instrument Sans",sans-serif; padding:48px; }
+  h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
+  h1 span { color:var(--blue); }
+  p.sub { margin:0 0 32px; color:var(--ink2); font-size:16px; }
+  .row { display:flex; gap:28px; flex-wrap:wrap; margin-bottom:28px; }
+  .card { background:#fff; border-radius:24px; padding:20px 20px 12px;
+          box-shadow:0 1px 2px rgba(14,20,36,.04),0 8px 16px -4px rgba(14,20,36,.08),0 24px 40px -12px rgba(14,20,36,.10); }
+  .card .label { font-weight:600; font-size:14px; color:var(--ink2); text-transform:uppercase; letter-spacing:.08em; margin:4px 4px 8px; }
+  .card .label b { color:var(--blue); }
+  .full svg { width:300px; height:675px; display:block; }
+  .head svg { width:240px; height:300px; display:block; }
+  .palette { display:flex; gap:14px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); }
+  .sw i { width:28px; height:28px; border-radius:8px; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+</style>
+</head>
+<body>
+<h1>Tarikul — <span>Character</span> sheet v1</h1>
+<p class="sub">Flat vector · brand blue accent · front &amp; side view · built in SVG so every part can be animated in Remotion</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- ================= FRONT ================= -->
+    <g id="front">
+      <ellipse cx="200" cy="832" rx="120" ry="14" fill="#0E1424" opacity=".08"/>
+      <!-- arms (behind shirt) -->
+      <g id="f-armL"><line x1="122" y1="262" x2="110" y2="492" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="109" cy="504" r="17" fill="#C68A5E"/></g>
+      <g id="f-armR"><line x1="278" y1="262" x2="290" y2="492" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="291" cy="504" r="17" fill="#C68A5E"/></g>
+      <!-- legs -->
+      <path d="M142 452 H258 L256 798 H208 L202 560 H198 L192 798 H144 Z" fill="#1F3B73"/>
+      <path d="M200 470 V560" stroke="#182E5A" stroke-width="3"/>
+      <!-- shoes -->
+      <rect x="132" y="792" width="66" height="30" rx="14" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="202" y="792" width="66" height="30" rx="14" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="132" y="814" width="66" height="8" rx="4" fill="#2B6FF0"/>
+      <rect x="202" y="814" width="66" height="8" rx="4" fill="#2B6FF0"/>
+      <!-- neck -->
+      <rect x="182" y="178" width="36" height="66" rx="12" fill="#C68A5E"/>
+      <path d="M182 196 Q200 214 218 196 V214 Q200 226 182 214 Z" fill="#A86F47"/>
+      <!-- t-shirt -->
+      <path d="M156 232 Q200 256 244 232 L280 246 Q302 256 304 282 L308 334 L266 340 L262 304 V470 Q200 480 138 470 V304 L134 340 L92 334 L96 282 Q98 256 120 246 Z" fill="#16181F"/>
+      <path d="M156 232 Q200 256 244 232 L238 228 Q200 248 162 228 Z" fill="#0C0D12"/>
+      <path d="M200 262 V470" stroke="#0C0D12" stroke-width="2" opacity=".0"/>
+      <!-- small brand dot on shirt -->
+      <rect x="226" y="290" width="18" height="18" rx="5" fill="#2B6FF0"/>
+      <!-- head -->
+      <g id="f-head">
+        <ellipse cx="147" cy="142" rx="11" ry="17" fill="#C68A5E"/>
+        <ellipse cx="253" cy="142" rx="11" ry="17" fill="#C68A5E"/>
+        <path d="M150 108 Q150 76 178 70 H222 Q250 76 250 108 V148 Q250 196 200 210 Q150 196 150 148 Z" fill="#C68A5E"/>
+        <!-- beard -->
+        <path d="M151 146 Q152 197 200 211 Q248 197 249 146 Q245 170 232 175 Q216 170 200 172 Q184 170 168 175 Q155 170 151 146 Z" fill="#2A201C"/>
+        <path d="M181 172 Q190 163 200 166 Q210 163 219 172 Q200 169 181 172 Z" fill="#2A201C"/>
+        <ellipse cx="200" cy="183" rx="10" ry="4" fill="#9A5A45"/>
+        <path d="M191 182 Q200 186 209 182" stroke="#5A2E24" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- nose -->
+        <path d="M200 140 Q205 155 198 159 Q194 159 191 157" stroke="#A86F47" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- eyes -->
+        <g id="f-eyes"><circle cx="175" cy="139" r="4.5" fill="#1B1716"/><circle cx="225" cy="139" r="4.5" fill="#1B1716"/></g>
+        <!-- brows -->
+        <path d="M160 119 Q175 110 192 116 L191 122 Q175 117 161 125 Z" fill="#1B1716"/>
+        <path d="M208 116 Q225 110 240 119 L239 125 Q225 117 209 122 Z" fill="#1B1716"/>
+        <!-- glasses -->
+        <g id="f-glasses" fill="rgba(232,240,254,.22)" stroke="#121212" stroke-width="5">
+          <rect x="156" y="125" width="38" height="28" rx="6"/>
+          <rect x="206" y="125" width="38" height="28" rx="6"/>
+          <path d="M194 135 Q200 131 206 135" fill="none"/>
+          <path d="M156 132 L147 130 M244 132 L253 130" fill="none"/>
+        </g>
+        <!-- hair -->
+        <path d="M149 122 Q142 64 190 50 Q244 40 255 82 Q259 100 252 120 L248 100 Q236 86 212 90 Q184 84 164 98 L156 122 Z" fill="#1B1716"/>
+        <path d="M168 62 Q206 28 252 58 Q230 52 206 62 Q188 56 168 62 Z" fill="#2C2523"/>
+      </g>
+    </g>
+
+    <!-- ================= SIDE (facing right) ================= -->
+    <g id="side">
+      <ellipse cx="208" cy="832" rx="90" ry="14" fill="#0E1424" opacity=".08"/>
+      <!-- back leg -->
+      <path d="M180 456 H232 L230 798 H190 Z" fill="#182E5A"/>
+      <path d="M186 792 H230 Q258 792 264 812 V822 H186 Z" fill="#E9EDF4"/>
+      <!-- front leg -->
+      <path d="M186 456 H246 L240 798 H196 Z" fill="#1F3B73"/>
+      <path d="M192 792 H238 Q268 792 274 812 V822 H192 Z" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="192" y="814" width="82" height="8" rx="4" fill="#2B6FF0"/>
+      <!-- neck -->
+      <path d="M198 180 H230 V246 H198 Z" fill="#C68A5E"/>
+      <path d="M198 196 Q214 214 230 200 V218 Q214 228 198 214 Z" fill="#A86F47"/>
+      <!-- t-shirt body -->
+      <path d="M174 238 Q206 228 240 238 Q258 252 258 292 V470 Q214 480 172 470 Q166 362 166 292 Q166 252 174 238 Z" fill="#16181F"/>
+      <path d="M198 236 Q216 246 234 238 L232 232 Q216 240 200 230 Z" fill="#0C0D12"/>
+      <!-- front arm -->
+      <g id="s-arm">
+        <line x1="214" y1="300" x2="222" y2="490" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <circle cx="223" cy="503" r="17" fill="#C68A5E"/>
+        <path d="M190 252 Q222 238 238 262 L240 334 L194 338 Z" fill="#16181F"/>
+        <path d="M194 330 L240 326" stroke="#0C0D12" stroke-width="3"/>
+      </g>
+      <!-- head -->
+      <g id="s-head">
+        <path d="M162 100 Q168 58 210 52 Q254 54 260 98 L261 118 Q262 126 267 132 L278 150 Q280 157 272 159 L263 161 Q265 167 261 171 Q264 177 259 183 Q259 199 245 205 L214 208 Q194 202 184 186 Q160 170 160 132 Z" fill="#C68A5E"/>
+        <!-- beard -->
+        <path d="M198 160 Q206 170 220 172 Q238 174 250 168 L261 171 Q264 177 259 183 Q259 199 245 205 L214 208 Q200 204 192 192 Q186 176 198 160 Z" fill="#2A201C"/>
+        <path d="M211 124 L219 126 L214 164 L203 162 Z" fill="#2A201C"/>
+        <path d="M250 163 Q258 161 264 165 Q258 168 250 167 Z" fill="#2A201C"/>
+        <path d="M255 180 L260 180" stroke="#8E4E3C" stroke-width="4" stroke-linecap="round"/>
+        <!-- eye + brow -->
+        <circle cx="253" cy="139" r="4" fill="#1B1716"/>
+        <path d="M240 118 Q252 112 264 118 L263 123 Q252 118 241 123 Z" fill="#1B1716"/>
+        <!-- glasses -->
+        <g fill="rgba(232,240,254,.22)" stroke="#121212" stroke-width="5">
+          <rect x="245" y="125" width="18" height="28" rx="5"/>
+          <path d="M245 132 L208 134" fill="none"/>
+        </g>
+        <!-- hair -->
+        <path d="M160 126 Q152 70 200 52 Q252 40 264 82 Q268 100 260 108 Q248 92 228 94 Q216 96 214 112 L212 126 Q204 120 194 124 Q176 132 168 142 Q160 138 160 126 Z" fill="#1B1716"/>
+        <path d="M196 60 Q232 34 266 70 Q244 60 222 66 Q208 60 196 60 Z" fill="#2C2523"/>
+        <!-- ear -->
+        <ellipse cx="200" cy="142" rx="11" ry="17" fill="#C68A5E"/>
+        <path d="M203 134 Q195 142 202 152" stroke="#A86F47" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="row">
+  <div class="card full"><div class="label">Front <b>view</b></div>
+    <svg viewBox="40 20 320 820"><use href="#front"/></svg></div>
+  <div class="card full"><div class="label">Side <b>view</b></div>
+    <svg viewBox="48 20 320 820"><use href="#side"/></svg></div>
+  <div>
+    <div class="card head" style="margin-bottom:28px"><div class="label">Front <b>close-up</b></div>
+      <svg viewBox="110 30 180 225"><use href="#front"/></svg></div>
+    <div class="card head"><div class="label">Side <b>close-up</b></div>
+      <svg viewBox="130 30 180 225"><use href="#side"/></svg></div>
+  </div>
+</div>
+
+<div class="card" style="display:inline-block">
+  <div class="label">Palette</div>
+  <div class="palette" style="padding:4px 4px 10px">
+    <div class="sw"><i style="background:#C68A5E"></i>Skin</div>
+    <div class="sw"><i style="background:#A86F47"></i>Skin shade</div>
+    <div class="sw"><i style="background:#1B1716"></i>Hair</div>
+    <div class="sw"><i style="background:#2A201C"></i>Beard</div>
+    <div class="sw"><i style="background:#16181F"></i>T-shirt</div>
+    <div class="sw"><i style="background:#1F3B73"></i>Pants</div>
+    <div class="sw"><i style="background:#2B6FF0"></i>Brand blue</div>
+  </div>
+</div>
+</body>
+</html>

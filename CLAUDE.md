@@ -53,4 +53,16 @@ This folder is Tarikul Islam's (UI/UX & Product Designer, 2+ years) motion-video
 - **Case studies** — load the **`tarikul-case-study`** skill. Pages go in
   `case-studies/<slug>/index.html` (+ `assets/` for his Figma exports). Theme (fonts/colours)
   comes from each project; his brand only in nav + CTA. First one in progress: Syncbari.
+- **Character (Tarikul, semi-realistic vector)** — design sheet:
+  `assets/characters/tarikul/character-sheet.html` (older versions `-v1/-v2/-v3.html`).
+  Remotion: `<Tarikul view="front"|"side" height idle blinkOffset waveAt talk={[[start,end]]} walking />`
+  in `studio/src/characters/`. Move a walking character with `walkSpeed(height, fps)` px/frame.
+  `TarikulParts.tsx` = static SVG (first generated from the sheet, now hand-maintained; ids prefixed `tk-`).
+  `TarikulRig.tsx` = jointed arms (shoulder/elbow/wrist), side legs (hip/knee/ankle), mouths, and the
+  wave / talk / walk pose maths. `Tarikul.tsx` = idle motion (breathing, head sway, blinks) + wiring.
+  Test composition: `CharacterDemo` / `CharacterDemoVertical` (wave + talk, then walk; 9:16 uses a follow camera).
+  On Windows add `--browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"` to renders.
+  If the project sits in a long path (>260 chars to ffmpeg.exe), also pass `--binaries-directory=<8.3 short path
+  of studio/node_modules/@remotion/compositor-win32-x64-msvc>` or ffmpeg fails with spawn ENOENT.
+  Exports: `renders/character-demo/character-demo-v2.mp4` (16:9) and `character-demo-vertical-v2.mp4` (9:16); v1 = idle only.
 - New video = new folder in `studio/src/videos/<slug>/` + a new `<Composition>` in `studio/src/Root.tsx`.

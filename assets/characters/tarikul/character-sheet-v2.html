@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tarikul — Character sheet v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#2B6FF0; --ink:#0E1424; --ink2:#475069; --paper:#F6F8FC; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Instrument Sans",sans-serif; padding:48px; }
+  h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
+  h1 span { color:var(--blue); }
+  p.sub { margin:0 0 32px; color:var(--ink2); font-size:16px; }
+  .row { display:flex; gap:28px; flex-wrap:wrap; margin-bottom:28px; }
+  .card { background:#fff; border-radius:24px; padding:20px 20px 12px;
+          box-shadow:0 1px 2px rgba(14,20,36,.04),0 8px 16px -4px rgba(14,20,36,.08),0 24px 40px -12px rgba(14,20,36,.10); }
+  .card .label { font-weight:600; font-size:14px; color:var(--ink2); text-transform:uppercase; letter-spacing:.08em; margin:4px 4px 8px; }
+  .card .label b { color:var(--blue); }
+  .full svg { width:300px; height:675px; display:block; }
+  .head svg { width:260px; height:300px; display:block; }
+  .hand svg { width:150px; height:150px; display:block; }
+  .palette { display:flex; gap:14px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); }
+  .sw i { width:28px; height:28px; border-radius:8px; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+</style>
+</head>
+<body>
+<h1>Tarikul — <span>Character</span> sheet v2</h1>
+<p class="sub">Flat vector · age 25–30 · front &amp; side view · every part is a separate SVG group, ready to animate in Remotion</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- ============ HAND (wrist at 0,0, fingers down, thumb toward +x) ============ -->
+    <g id="hand">
+      <path d="M11 4 Q21 10 20 23 Q19 29 14 27 Q12 20 9 15 Z" fill="#C68A5E"/>
+      <path d="M-13 0 L-13 29 Q-13 37 -9 37 Q-6.5 37 -6.5 32 L-6.5 36 Q-6.5 42 -2.5 42 Q1 42 1 37 L1 38 Q1.5 43 5 43 Q8.5 42 8 37 L8 33 Q8.5 37 11 37 Q14 36 13.5 29 L13 0 Z" fill="#C68A5E"/>
+      <path d="M-6.5 25 V32 M1 26 V37 M8 25 V33" stroke="#A86F47" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M14 27 Q12 20 9 15" stroke="#A86F47" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- side hand: palm toward thigh, thumb forward (+x) -->
+    <g id="hand-side">
+      <path d="M-10 0 L-10 28 Q-9 40 0 42 Q9 41 10 32 L10 0 Z" fill="#C68A5E"/>
+      <path d="M7 5 Q17 11 16 24 Q15 30 10 28 Q9 20 6 14 Z" fill="#C68A5E"/>
+      <path d="M10 28 Q9 20 6 14" stroke="#A86F47" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M-6 24 Q-4 34 2 38 M-1 23 Q1 31 6 34" stroke="#A86F47" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ================= FRONT ================= -->
+    <g id="front">
+      <ellipse cx="200" cy="832" rx="120" ry="14" fill="#0E1424" opacity=".08"/>
+      <!-- arms -->
+      <g id="f-armL"><line x1="122" y1="262" x2="111" y2="484" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <use href="#hand" transform="translate(111 482)"/></g>
+      <g id="f-armR"><line x1="278" y1="262" x2="289" y2="484" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <use href="#hand" transform="translate(289 482) scale(-1 1)"/></g>
+      <!-- legs -->
+      <path d="M142 452 H258 L256 798 H208 L202 560 H198 L192 798 H144 Z" fill="#1F3B73"/>
+      <path d="M200 470 V560" stroke="#182E5A" stroke-width="3"/>
+      <!-- shoes -->
+      <rect x="132" y="792" width="66" height="30" rx="14" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="202" y="792" width="66" height="30" rx="14" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="132" y="814" width="66" height="8" rx="4" fill="#2B6FF0"/>
+      <rect x="202" y="814" width="66" height="8" rx="4" fill="#2B6FF0"/>
+      <!-- neck (wider) -->
+      <rect x="174" y="172" width="52" height="74" rx="16" fill="#C68A5E"/>
+      <path d="M174 192 Q200 218 226 192 V214 Q200 232 174 214 Z" fill="#A86F47" opacity=".85"/>
+      <!-- t-shirt -->
+      <path d="M152 232 Q200 258 248 232 L280 246 Q302 256 304 282 L308 334 L266 340 L262 304 V470 Q200 480 138 470 V304 L134 340 L92 334 L96 282 Q98 256 120 246 Z" fill="#16181F"/>
+      <path d="M152 232 Q200 258 248 232 L241 227 Q200 250 159 227 Z" fill="#0C0D12"/>
+      <rect x="226" y="290" width="18" height="18" rx="5" fill="#2B6FF0"/>
+      <!-- head -->
+      <g id="f-head">
+        <!-- ears with inner detail -->
+        <path d="M152 124 Q133 120 133 142 Q133 164 154 164 Z" fill="#C68A5E"/>
+        <path d="M147 131 Q139 133 139.5 143 Q140 152 147 155 M144 138 Q147 143 144 148" stroke="#A86F47" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M248 124 Q267 120 267 142 Q267 164 246 164 Z" fill="#C68A5E"/>
+        <path d="M253 131 Q261 133 260.5 143 Q260 152 253 155 M256 138 Q253 143 256 148" stroke="#A86F47" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <!-- face: fuller, softer jaw (younger) -->
+        <path d="M148 112 Q148 72 200 70 Q252 72 252 112 V146 Q252 190 200 205 Q148 190 148 146 Z" fill="#C68A5E"/>
+        <!-- short trimmed beard: sideburns → jawline → chin, cheeks clear -->
+        <path d="M148 124 H155 Q156 150 165 163 Q176 174 187 173 Q191 188 200 192 Q209 188 213 173 Q224 174 235 163 Q244 150 245 124 H252 V146 Q252 190 200 205 Q148 190 148 146 Z" fill="#2A201C" opacity=".9"/>
+        <!-- mustache -->
+        <path d="M183 170 Q191 164 200 167 Q209 164 217 170 Q213 174 200 171.5 Q187 174 183 170 Z" fill="#2A201C" opacity=".9"/>
+        <!-- mouth: light smile -->
+        <path d="M189 179 Q200 187 211 179 Q200 183 189 179 Z" fill="#7A3A2C"/>
+        <path d="M189 179 Q200 187.5 211 179" stroke="#5A2E24" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- nose: bridge, tip, nostrils -->
+        <path d="M203 138 Q207 149 208 155" stroke="#A86F47" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M190 156 Q193 162 200 162 Q207 162 210 156" stroke="#A86F47" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="195" cy="158.5" rx="2.2" ry="1.6" fill="#7E4A2E"/>
+        <ellipse cx="205" cy="158.5" rx="2.2" ry="1.6" fill="#7E4A2E"/>
+        <!-- eyes: white + iris + highlight -->
+        <g id="f-eyes">
+          <path d="M167 140 Q175 133 184 140 Q175 146 167 140 Z" fill="#fff"/>
+          <circle cx="175.5" cy="140" r="4.3" fill="#2A1A12"/><circle cx="177" cy="138.6" r="1.3" fill="#fff"/>
+          <path d="M166.5 140 Q175 132.5 184.5 140" stroke="#1B1716" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M216 140 Q225 133 233 140 Q225 146 216 140 Z" fill="#fff"/>
+          <circle cx="224.5" cy="140" r="4.3" fill="#2A1A12"/><circle cx="226" cy="138.6" r="1.3" fill="#fff"/>
+          <path d="M215.5 140 Q225 132.5 233.5 140" stroke="#1B1716" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- brows: neater, thinner -->
+        <path d="M162 121 Q176 114 191 118 L190.5 122.5 Q176 119 163 125 Z" fill="#1B1716"/>
+        <path d="M209 118 Q224 114 238 121 L237 125 Q224 119 209.5 122.5 Z" fill="#1B1716"/>
+        <!-- glasses -->
+        <g id="f-glasses" stroke="#121212" stroke-width="4.5">
+          <rect x="157" y="127" width="37" height="27" rx="6" fill="rgba(232,240,254,.18)"/>
+          <rect x="206" y="127" width="37" height="27" rx="6" fill="rgba(232,240,254,.18)"/>
+          <path d="M194 136 Q200 132 206 136 M157 133 L149 131 M243 133 L251 131" fill="none"/>
+          <path d="M163 133 L170 129 M212 133 L219 129" stroke="#fff" stroke-width="2" opacity=".6"/>
+        </g>
+        <!-- hair: fuller, side-swept with volume -->
+        <path d="M148 124 Q138 62 196 52 Q250 46 255 90 Q258 108 252 124 L248 104 Q240 90 222 88 Q198 93 176 88 Q160 96 156 124 Z" fill="#1B1716"/>
+        <path d="M158 78 Q182 38 228 42 Q254 48 254 80 Q244 64 224 64 Q200 58 176 72 Q166 74 158 78 Z" fill="#2C2523"/>
+        <path d="M182 62 Q206 48 234 54 M192 72 Q214 60 240 66" stroke="#3E3532" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ================= SIDE (facing right) ================= -->
+    <g id="side">
+      <ellipse cx="208" cy="832" rx="90" ry="14" fill="#0E1424" opacity=".08"/>
+      <!-- back leg -->
+      <path d="M180 456 H232 L230 798 H190 Z" fill="#182E5A"/>
+      <path d="M186 792 H230 Q258 792 264 812 V822 H186 Z" fill="#E9EDF4"/>
+      <!-- front leg -->
+      <path d="M186 456 H246 L240 798 H196 Z" fill="#1F3B73"/>
+      <path d="M192 792 H238 Q268 792 274 812 V822 H192 Z" fill="#fff" stroke="#E4E8F0" stroke-width="2"/>
+      <rect x="192" y="814" width="82" height="8" rx="4" fill="#2B6FF0"/>
+      <!-- neck (wider) -->
+      <path d="M192 176 H240 V248 H192 Z" fill="#C68A5E"/>
+      <path d="M192 196 Q216 218 240 200 V220 Q216 232 192 216 Z" fill="#A86F47" opacity=".85"/>
+      <!-- t-shirt body -->
+      <path d="M172 238 Q206 228 242 238 Q258 252 258 292 V470 Q214 480 172 470 Q166 362 166 292 Q166 252 172 238 Z" fill="#16181F"/>
+      <path d="M194 236 Q218 248 240 238 L238 231 Q218 242 196 229 Z" fill="#0C0D12"/>
+      <!-- front arm -->
+      <g id="s-arm">
+        <line x1="214" y1="300" x2="221" y2="484" stroke="#C68A5E" stroke-width="28" stroke-linecap="round"/>
+        <use href="#hand-side" transform="translate(221 482)"/>
+        <path d="M190 252 Q222 238 238 262 L240 334 L194 338 Z" fill="#16181F"/>
+        <path d="M194 330 L240 326" stroke="#0C0D12" stroke-width="3"/>
+      </g>
+      <!-- head -->
+      <g id="s-head">
+        <!-- face profile: softer jaw, rounded chin -->
+        <path d="M162 100 Q168 58 210 52 Q254 54 260 98 L261 118 Q262 126 267 132 L277 149 Q279 156 271 158 L263 160 Q265 166 261 170 Q264 176 259 182 Q260 197 248 203 Q232 210 214 208 Q194 202 184 186 Q160 170 160 132 Z" fill="#C68A5E"/>
+        <!-- nostril -->
+        <path d="M261 157 Q265 154 269 157" stroke="#7E4A2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M256 140 Q262 148 266 152" stroke="#A86F47" stroke-width="1.8" fill="none" opacity=".6" stroke-linecap="round"/>
+        <!-- short beard along jaw + sideburn -->
+        <path d="M213 124 H220 Q219 152 226 170 Q234 184 246 182 Q252 176 252 170 L261 170 Q264 176 259 182 Q260 197 248 203 Q232 210 214 208 Q202 204 196 196 Q206 182 210 160 Z" fill="#2A201C" opacity=".9"/>
+        <path d="M250 163 Q257 160 263 164 Q257 167.5 250 167 Z" fill="#2A201C" opacity=".9"/>
+        <path d="M253 178 Q257 181 261 178" stroke="#5A2E24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- eye -->
+        <path d="M246 139 Q253 133 260 137 Q256 143 246 139 Z" fill="#fff"/>
+        <circle cx="254.5" cy="138.6" r="3.4" fill="#2A1A12"/><circle cx="255.6" cy="137.6" r="1" fill="#fff"/>
+        <path d="M245.5 139 Q253 132.5 260.5 136.5" stroke="#1B1716" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M241 121 Q252 115 263 119 L262 123 Q252 120 242 125 Z" fill="#1B1716"/>
+        <!-- glasses -->
+        <g stroke="#121212" stroke-width="4.5">
+          <rect x="245" y="126" width="18" height="27" rx="5" fill="rgba(232,240,254,.18)"/>
+          <path d="M245 133 L206 135" fill="none"/>
+        </g>
+        <!-- hair -->
+        <path d="M160 124 Q150 66 204 50 Q256 40 266 84 Q268 100 262 108 Q250 94 232 96 Q220 98 218 114 L216 124 Q206 118 194 122 Q184 130 182 150 Q180 168 172 176 Q160 164 160 124 Z" fill="#1B1716"/>
+        <path d="M194 58 Q232 32 266 64 Q248 58 228 64 Q210 57 194 58 Z" fill="#2C2523"/>
+        <path d="M206 56 Q234 44 262 58" stroke="#3E3532" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- ear with inner detail (in front of hair) -->
+        <path d="M194 126 Q211 122 212 142 Q212 161 196 160 Q188 156 188 143 Q188 130 194 126 Z" fill="#C68A5E"/>
+        <path d="M199 132 Q207 136 206 145 Q205 153 198 155 M199 139 Q202 143 199 148" stroke="#A86F47" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="row">
+  <div class="card full"><div class="label">Front <b>view</b></div>
+    <svg viewBox="40 20 320 820"><use href="#front"/></svg></div>
+  <div class="card full"><div class="label">Side <b>view</b></div>
+    <svg viewBox="48 20 320 820"><use href="#side"/></svg></div>
+  <div>
+    <div class="card head" style="margin-bottom:28px"><div class="label">Front <b>close-up</b></div>
+      <svg viewBox="115 32 170 196"><use href="#front"/></svg></div>
+    <div class="card head"><div class="label">Side <b>close-up</b></div>
+      <svg viewBox="135 32 170 196"><use href="#side"/></svg></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card hand"><div class="label">Hand <b>front</b></div>
+    <svg viewBox="-30 -8 60 60"><use href="#hand"/></svg></div>
+  <div class="card hand"><div class="label">Hand <b>side</b></div>
+    <svg viewBox="-30 -8 60 60"><use href="#hand-side"/></svg></div>
+  <div class="card" style="align-self:flex-start">
+    <div class="label">Palette</div>
+    <div class="palette" style="padding:4px 4px 10px">
+      <div class="sw"><i style="background:#C68A5E"></i>Skin</div>
+      <div class="sw"><i style="background:#A86F47"></i>Skin shade</div>
+      <div class="sw"><i style="background:#1B1716"></i>Hair</div>
+      <div class="sw"><i style="background:#2A201C"></i>Beard</div>
+      <div class="sw"><i style="background:#16181F"></i>T-shirt</div>
+      <div class="sw"><i style="background:#1F3B73"></i>Pants</div>
+      <div class="sw"><i style="background:#2B6FF0"></i>Brand blue</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
