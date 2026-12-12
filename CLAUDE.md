@@ -70,4 +70,12 @@ This folder is Tarikul Islam's (UI/UX & Product Designer, 2+ years) motion-video
   Drawn 8% shorter than Tarikul; move her with `sweetyWalkSpeed(height, fps)`. Reuses Tarikul's pose maths (`TarikulRig`).
   Reference photo in `assets/characters/sweety/reference/` is gitignored — never commit or show it.
   Sheet still: `SweetySheet`; demos: `SweetyDemo` / `SweetyDemoVertical` (CharacterDemo with `who="sweety"`).
+- **Character (Tasfi, their son, ~6 yrs — blue t-shirt, shorts, sneakers)** — same props as `<Tarikul>` (+ `crop="head"`):
+  `studio/src/characters/Tasfi.tsx` (+ `TasfiParts.tsx`, `TasfiRig.tsx`, ids `ts-`). Drawn at 60% height on the same
+  ground line (pass the same `height` to all three to keep scale); quicker, bouncier walk: move him with `tasfiWalkSpeed()`.
+  Sheet still: `FamilySheet` (Tasfi + family to scale); demos: `TasfiDemo` / `TasfiDemoVertical`.
+- **Character (Emran, Tarikul's father, 35–40 — tupi, full beard with some grey, off-white panjabi + pajama, sandals)** —
+  same props as `<Tarikul>` (+ `crop="head"`): `studio/src/characters/Emran.tsx` (+ `EmranParts.tsx`, built from
+  TarikulParts so the face matches; `EmranRig.tsx`; ids `em-`). 2% shorter than Tarikul; move with `emranWalkSpeed()`.
+  Sheet still: `EmranSheet` (all four characters to scale); demos: `EmranDemo` / `EmranDemoVertical`.
 - New video = new folder in `studio/src/videos/<slug>/` + a new `<Composition>` in `studio/src/Root.tsx`.

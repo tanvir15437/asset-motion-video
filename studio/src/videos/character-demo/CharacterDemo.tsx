@@ -5,12 +5,17 @@ import "../../brand/fonts";
 import { Stage, useLayout } from "../../scenes/common";
 import { Tarikul, walkSpeed } from "../../characters/Tarikul";
 import { Sweety, sweetyWalkSpeed } from "../../characters/Sweety";
+import { Tasfi, tasfiWalkSpeed } from "../../characters/Tasfi";
+import { Emran, emranWalkSpeed } from "../../characters/Emran";
 
-export type Who = "tarikul" | "sweety";
+export type Who = "tarikul" | "sweety" | "tasfi" | "emran";
 export type CharacterDemoProps = { readonly who?: Who };
 const CHAR = {
-  tarikul: { name: "Tarikul", C: Tarikul, speed: walkSpeed },
-  sweety: { name: "Sweety", C: Sweety, speed: sweetyWalkSpeed },
+  tarikul: { name: "Tarikul", C: Tarikul, speed: walkSpeed, zoom: 1 },
+  sweety: { name: "Sweety", C: Sweety, speed: sweetyWalkSpeed, zoom: 1 },
+  // Tasfi is drawn at 60% height; zoom in so he fills the frame on his own
+  tasfi: { name: "Tasfi", C: Tasfi, speed: tasfiWalkSpeed, zoom: 1.45 },
+  emran: { name: "Emran", C: Emran, speed: emranWalkSpeed, zoom: 1 },
 } as const;
 
 export const DEMO = { greet: 150, walk: 180 } as const;
@@ -40,8 +45,8 @@ const Title: React.FC<{ main: string; accent: string }> = ({ main, accent }) => 
 /** Scene 1: front view, waves "hi" and talks. */
 const Greet: React.FC<{ who: Who }> = ({ who }) => {
   const { V } = useLayout();
-  const { name, C } = CHAR[who];
-  const h = V ? 1320 : 880;
+  const { name, C, zoom } = CHAR[who];
+  const h = (V ? 1320 : 880) * zoom;
   return (
     <Stage mode="paper">
       <Title main="Hi, I'm" accent={name} />
@@ -55,10 +60,10 @@ const Greet: React.FC<{ who: Who }> = ({ who }) => {
 /** Scene 2: side view walks across the frame, left → right. */
 const Walk: React.FC<{ who: Who }> = ({ who }) => {
   const frame = useCurrentFrame();
-  const { C, speed } = CHAR[who];
+  const { C, speed, zoom } = CHAR[who];
   const { fps } = useVideoConfig();
   const { W, V } = useLayout();
-  const h = V ? 1180 : 820;
+  const h = (V ? 1180 : 820) * zoom;
   const w = (h * 320) / 820;
   const travelled = speed(h, fps) * frame;
   // 16:9: he crosses the frame. 9:16 is too narrow for that, so the camera follows him
