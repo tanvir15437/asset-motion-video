@@ -1,7 +1,8 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
 import { PortfolioReel } from "./videos/portfolio-reel/PortfolioReel";
 import { PortfolioReels } from "./videos/portfolio-reels/PortfolioReels";
 import { CharacterDemo, demoDuration } from "./videos/character-demo/CharacterDemo";
+import { SweetySheet } from "./videos/character-demo/SweetySheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -41,6 +42,25 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="SweetyDemo"
+          component={CharacterDemo}
+          defaultProps={{ who: "sweety" as const }}
+          durationInFrames={demoDuration}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="SweetyDemoVertical"
+          component={CharacterDemo}
+          defaultProps={{ who: "sweety" as const }}
+          durationInFrames={demoDuration}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Still id="SweetySheet" component={SweetySheet} width={1920} height={1080} />
       </Folder>
     </>
   );

@@ -65,4 +65,9 @@ This folder is Tarikul Islam's (UI/UX & Product Designer, 2+ years) motion-video
   If the project sits in a long path (>260 chars to ffmpeg.exe), also pass `--binaries-directory=<8.3 short path
   of studio/node_modules/@remotion/compositor-win32-x64-msvc>` or ffmpeg fails with spawn ENOENT.
   Exports: `renders/character-demo/character-demo-v2.mp4` (16:9) and `character-demo-vertical-v2.mp4` (9:16); v1 = idle only.
+- **Character (Sweety, Tarikul's wife — hijab + three-piece)** — same props/behaviour as `<Tarikul>` plus `crop="head"`:
+  `<Sweety view height idle waveAt talk walking />` in `studio/src/characters/Sweety.tsx` (+ `SweetyParts.tsx`, `SweetyRig.tsx`, ids `sw-`).
+  Drawn 8% shorter than Tarikul; move her with `sweetyWalkSpeed(height, fps)`. Reuses Tarikul's pose maths (`TarikulRig`).
+  Reference photo in `assets/characters/sweety/reference/` is gitignored — never commit or show it.
+  Sheet still: `SweetySheet`; demos: `SweetyDemo` / `SweetyDemoVertical` (CharacterDemo with `who="sweety"`).
 - New video = new folder in `studio/src/videos/<slug>/` + a new `<Composition>` in `studio/src/Root.tsx`.

@@ -97,9 +97,9 @@ export const SideArm: React.FC<{ pose: ArmPose; back?: boolean }> = ({ pose, bac
 /* ------------------------------------------------------------------ */
 
 export type LegPose = { hip: number; knee: number; ankle: number };
-const HIP = { x: 216, y: 462 };
-const KNEE = { x: 217, y: 632 };
-const ANKLE = { x: 218, y: 798 };
+export const HIP = { x: 216, y: 462 };
+export const KNEE = { x: 217, y: 632 };
+export const ANKLE = { x: 218, y: 798 };
 const THIGH = KNEE.y - HIP.y; // 170
 const SHIN = ANKLE.y - KNEE.y; // 166
 
@@ -127,22 +127,25 @@ export const SideLeg: React.FC<{ pose: LegPose; back?: boolean }> = ({ pose, bac
 /* Mouths (open: 0 = closed smile, 1 = wide open)                       */
 /* ------------------------------------------------------------------ */
 
-export const FrontMouth: React.FC<{ open: number }> = ({ open: o }) => (
+export type LipColors = { upper: string; lower: string; line: string };
+const NATURAL_LIPS: LipColors = { upper: "#95533F", lower: "#B06A54", line: "#5A2E24" };
+
+export const FrontMouth: React.FC<{ open: number; lips?: LipColors }> = ({ open: o, lips = NATURAL_LIPS }) => (
   <g>
     {o > 0.03 && <ellipse cx={200} cy={182.4 + o * 2.8} rx={10.8 - o * 1.4} ry={0.8 + o * 3.6} fill="#3B1512" />}
     {o > 0.25 && <rect x={194} y={181.6} width={12} height={Math.min(2.4, o * 3)} rx={1} fill="#EEE7DF" />}
     <path
       d="M188 181.5 Q194 177.5 200 179.4 Q206 177.5 212 181.5 Q200 183.4 188 181.5 Z"
-      fill="#95533F"
+      fill={lips.upper}
       transform={`translate(0 ${(-o * 0.8).toFixed(3)})`}
     />
     <g transform={`translate(0 ${(o * 5.6).toFixed(3)})`}>
-      <path d="M189 181.8 Q200 183.8 211 181.8 Q206 189 200 189.2 Q194 189 189 181.8 Z" fill="#B06A54" />
+      <path d="M189 181.8 Q200 183.8 211 181.8 Q206 189 200 189.2 Q194 189 189 181.8 Z" fill={lips.lower} />
       <ellipse cx={200} cy={185.6} rx={4.5} ry={1.3} fill="#fff" opacity={0.22} />
     </g>
     <path
       d="M188 181.6 Q200 183.9 212 181.6"
-      stroke="#5A2E24"
+      stroke={lips.line}
       strokeWidth={1.5}
       fill="none"
       strokeLinecap="round"
@@ -151,13 +154,13 @@ export const FrontMouth: React.FC<{ open: number }> = ({ open: o }) => (
   </g>
 );
 
-export const SideMouth: React.FC<{ open: number }> = ({ open: o }) => (
+export const SideMouth: React.FC<{ open: number; lips?: LipColors }> = ({ open: o, lips = NATURAL_LIPS }) => (
   <g>
     {o > 0.03 && <path d={`M257 172 L262.5 173 L262 ${173.5 + o * 3.6} L256.5 ${172.5 + o * 3} Z`} fill="#3B1512" />}
-    <path d="M262 162 Q266 166 265 170 Q262 173 260 174 L256 172 Q258 167 258 163 Z" fill="#95533F" />
+    <path d="M262 162 Q266 166 265 170 Q262 173 260 174 L256 172 Q258 167 258 163 Z" fill={lips.upper} />
     <path
       d="M260 174 Q264 177 262 181 Q259 184 257 185 L255 178 Z"
-      fill="#B06A54"
+      fill={lips.lower}
       transform={`translate(${(-o * 0.6).toFixed(3)} ${(o * 3.6).toFixed(3)})`}
     />
   </g>

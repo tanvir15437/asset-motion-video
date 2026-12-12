@@ -4,6 +4,14 @@ import { color } from "../../brand/tokens";
 import "../../brand/fonts";
 import { Stage, useLayout } from "../../scenes/common";
 import { Tarikul, walkSpeed } from "../../characters/Tarikul";
+import { Sweety, sweetyWalkSpeed } from "../../characters/Sweety";
+
+export type Who = "tarikul" | "sweety";
+export type CharacterDemoProps = { readonly who?: Who };
+const CHAR = {
+  tarikul: { name: "Tarikul", C: Tarikul, speed: walkSpeed },
+  sweety: { name: "Sweety", C: Sweety, speed: sweetyWalkSpeed },
+} as const;
 
 export const DEMO = { greet: 150, walk: 180 } as const;
 export const demoDuration = DEMO.greet + DEMO.walk;
@@ -30,27 +38,29 @@ const Title: React.FC<{ main: string; accent: string }> = ({ main, accent }) => 
 };
 
 /** Scene 1: front view, waves "hi" and talks. */
-const Greet: React.FC = () => {
+const Greet: React.FC<{ who: Who }> = ({ who }) => {
   const { V } = useLayout();
+  const { name, C } = CHAR[who];
   const h = V ? 1320 : 880;
   return (
     <Stage mode="paper">
-      <Title main="Hi, I'm" accent="Tarikul" />
+      <Title main="Hi, I'm" accent={name} />
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: V ? 200 : 36 }}>
-        <Tarikul view="front" height={h} waveAt={14} talk={[[22, 132]]} />
+        <C view="front" height={h} waveAt={14} talk={[[22, 132]]} />
       </div>
     </Stage>
   );
 };
 
 /** Scene 2: side view walks across the frame, left → right. */
-const Walk: React.FC = () => {
+const Walk: React.FC<{ who: Who }> = ({ who }) => {
   const frame = useCurrentFrame();
+  const { C, speed } = CHAR[who];
   const { fps } = useVideoConfig();
   const { W, V } = useLayout();
   const h = V ? 1180 : 820;
   const w = (h * 320) / 820;
-  const travelled = walkSpeed(h, fps) * frame;
+  const travelled = speed(h, fps) * frame;
   // 16:9: he crosses the frame. 9:16 is too narrow for that, so the camera follows him
   // (he stays centred and the dot grid scrolls the other way).
   const x = V ? (W - w) / 2 : -w + travelled;
@@ -65,19 +75,19 @@ const Walk: React.FC = () => {
       )}
       <Title main="Walk" accent="cycle" />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: V ? 260 : 40, height: h }}>
-        <Tarikul view="side" height={h} walking style={{ position: "absolute", left: Math.min(x, W + w) }} />
+        <C view="side" height={h} walking style={{ position: "absolute", left: Math.min(x, W + w) }} />
       </div>
     </Stage>
   );
 };
 
-export const CharacterDemo: React.FC = () => (
+export const CharacterDemo: React.FC<CharacterDemoProps> = ({ who = "tarikul" }) => (
   <>
     <Sequence durationInFrames={DEMO.greet} name="Wave + talk">
-      <Greet />
+      <Greet who={who} />
     </Sequence>
     <Sequence from={DEMO.greet} durationInFrames={DEMO.walk} name="Walk">
-      <Walk />
+      <Walk who={who} />
     </Sequence>
   </>
 );

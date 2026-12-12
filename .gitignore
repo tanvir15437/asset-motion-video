@@ -44,3 +44,6 @@ case-studies/*/figma/
 # Loose root scratch screenshots & duplicate root video
 /sitebari-*.png*
 /adsfixter-image.mp4
+
+# Personal reference photos for characters (never pushed)
+assets/characters/*/reference/
